@@ -22,7 +22,7 @@ export async function render(root, ctx) {
     root.append(el('div', { class: 'lane', text: lane === 'A' ? '레인 A' : '레인 B (검색)' }));
     const ul = el('ul', { class: 'map' });
     for (const s of items) {
-      const tag = el('span', { class: `tag ${s.implemented ? 'impl' : 'plan'}`, text: s.implemented ? '구현됨' : `예정 ${s.week}주` });
+      const tag = el('span', { class: `tag ${s.implemented ? 'impl' : 'plan'}`, text: s.implemented ? '구현됨' : '후속' });   // 두 주(A, B)는 지났고 이번 일정에서 만들지 않으므로 주 표기 대신 "후속"
       const latest = latestFor(s);
       const title = latest
         ? el('a', { class: 't', href: `#/run/${latest.run_id}/${s.id}`, text: s.title })     // 최근 실행의 단계 페이지로 이어진다
