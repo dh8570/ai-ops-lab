@@ -255,3 +255,23 @@ def test_input_stage_settings_rows_are_always_the_input_grade():
     src = (STATIC / "js" / "render" / "input.js").read_text(encoding="utf-8")
     assert "], { '*': 'input' }));" in src                       # 설정 행: 기록의 evidence와 무관하게 항상 입력
     assert "], stage.evidence));" in src                         # prompt 행: 기록에 적힌 등급 그대로
+
+
+def test_favicon_is_a_relative_link_and_the_file_is_served():
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    assert '<link rel="icon" href="./favicon.svg" type="image/svg+xml">' in html
+    assert "<head>\n" in html and html.count("<head>\n") == 1                    # 내보내기가 CSP meta를 꽂는 자리
+    svg = (STATIC / "favicon.svg").read_text(encoding="utf-8")
+    assert "<script" not in svg and "<text" not in svg
+    assert not re.search(r"https?://", svg.replace("http://www.w3.org/2000/svg", ""))       # 이름 공간 선언만 허용
+
+
+def test_favicon_route_serves_svg(client):
+    resp = client.get("/favicon.svg")
+    assert resp.status_code == 200 and resp.mimetype == "image/svg+xml"
+
+
+def test_unimplemented_stage_badge_says_follow_up_not_a_week():
+    for name in ("home.js", "stage.js"):
+        src = (STATIC / "js" / "views" / name).read_text(encoding="utf-8")
+        assert "'후속'" in src and "예정 ${" not in src and "예정 (" not in src, name

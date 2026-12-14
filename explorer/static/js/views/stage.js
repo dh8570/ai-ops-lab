@@ -81,18 +81,18 @@ export async function render(root, ctx) {
   append(root, [
     el('p', { class: 'meta' }, el('a', { href: `#/run/${run.run_id}`, text: '← 실행 보기' }), `  · ${run.title.slice(0, 40)}`),
     stepper(run, stage ? stageId : null, titles),
-    el('h1', {}, `${meta.title} `, el('span', { class: `tag ${planned ? 'plan' : 'impl'}`, text: planned ? `예정 (${meta.week}주)` : '구현됨' }),
+    el('h1', {}, `${meta.title} `, el('span', { class: `tag ${planned ? 'plan' : 'impl'}`, text: planned ? '후속' : '구현됨' }),
       stage ? el('span', { class: `status ${stage.status}`, text: `  ${stage.status}` }) : null),
     stage && typeof stage.duration_ms === 'number'
       ? el('p', { class: 'meta', id: 'stage-duration' }, `걸린 시간 ${fmtMs(stage.duration_ms)}`) : null,
-    planned ? el('div', { class: 'big-plan', role: 'status', text: `예정 (${meta.week}주)` }) : null]);
+    planned ? el('div', { class: 'big-plan', role: 'status', text: '후속' }) : null]);
 
   // 1 한 줄 요약
   root.append(slot(1, '한 줄 요약', el('p', { text: content.summary })));
 
   // 2 입력 → 출력
   let io;
-  if (planned) io = el('p', { class: 'meta', text: `아직 구현되지 않은 단계입니다(예정 ${meta.week}주). 이 단계의 입출력 기록은 아직 없습니다.` });
+  if (planned) io = el('p', { class: 'meta', text: '아직 구현되지 않은 후속 단계입니다. 이 단계의 입출력 기록은 아직 없습니다.' });
   else if (!stage) io = note('warn', '이 실행에는 이 단계가 없습니다.');
   else {
     io = el('div');

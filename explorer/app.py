@@ -96,6 +96,12 @@ def index():
     return send_from_directory(STATIC_DIR, "index.html")
 
 
+@app.get("/favicon.svg")
+def favicon():
+    """탭 아이콘. 정적 라우트는 js/css/content 폴더만 열므로 이 파일 하나만 따로 연다."""
+    return send_from_directory(STATIC_DIR, "favicon.svg", mimetype="image/svg+xml")
+
+
 @app.get("/<any(js,css,content):kind>/<path:name>")
 def static_files(kind: str, name: str):
     """static/{js,css,content} 아래의 .js .css .json 만. 경로 이탈은 send_from_directory가 막는다."""
