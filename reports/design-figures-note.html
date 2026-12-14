@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설계 그림에 대한 안내</title>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<main>
+<h1>설계 그림에 대한 안내</h1>
+<p>자료 모음의 설계 그림(Fig 1, 3, 4, 5)은 구현 전에 그린 설계 당시의 그림이다. 지금 구현과 다른 곳이 있어 숨기지 않고 아래에 적는다. Fig 2(구성도)는 내부 서버 이름과 주소가 그려져 있어 공개하지 않았다.</p>
+<table>
+<thead><tr><th>그림</th><th>그림에 있는 내용</th><th>실제 구현</th></tr></thead>
+<tbody>
+<tr><td>Fig 1</td><td>범위 안에 &quot;민감정보 마스킹&quot;이 있다</td><td>마스킹은 구현하지 않았다. 대신 원문 로그를 AI에 보내지 않고 숫자, 경로, 예외 종류만 보낸다</td></tr>
+<tr><td>Fig 1</td><td>알림 예시의 FIRING 메시지 안에 요약, 원인 후보, 확인 항목이 함께 있다</td><td>FIRING 알림을 먼저 보내고, AI 분석은 별도의 후속 알림(ANALYSIS)으로 보낸다</td></tr>
+<tr><td>Fig 3</td><td>9번 &quot;마스킹 + POST /api/generate&quot;를 한 뒤 10번에서 FIRING을 보낸다</td><td>마스킹은 없고, 호출은 /api/chat이며, 알림이 먼저 나가고 분석은 뒤따른다(AI가 느려도 알림이 늦지 않게)</td></tr>
+<tr><td>Fig 4</td><td>LLM 단계: 마스킹, 최근 50줄과 런북을 입력, 실패 시 기본 템플릿</td><td>입력은 근거 요약표와 런북이고 원문 줄은 보내지 않는다. 30초 상한은 같고, 실패하면 &quot;AI 분석 실패&quot; 한 줄을 보낸다(기본 알림은 이미 나간 뒤다)</td></tr>
+<tr><td>Fig 5</td><td>2026-11-17 시점의 일정과 &quot;오늘&quot; 선이다. 완료 기준 중 &quot;Ollama 중지 상태에서도 기본 알림 전송&quot;이 검증 추가 예정으로 적혀 있다</td><td>그 검증은 합격 시험(F)으로 만들어 2026-11-03에 통과했다. 이후 일정은 계획 문서를 따른다</td></tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "head": "4682d5b9d1a96984c41eb9858333629bd8c5df86",
-  "allowlist_sha256": "762017a3f1b7daba756aa089d21be02208cc0c75933239e894015b00f5c26792",
+  "head": "39dab6266c9a50727592f8ccf65f2462e66c3fcf",
+  "allowlist_sha256": "b6bd32332ae16907327a72daeccb7c0b1933732d87a082c6ab49341fbb3641aa",
   "counts": {
     "incident": 3,
     "playground": 0,
-    "docs": 8,
+    "docs": 15,
     "figures": 4,
     "removed_chunks": 3
   },
@@ -167,6 +167,12 @@
       "source": "runs-src:llm_runs.jsonl:8"
     },
     {
+      "path": "favicon.svg",
+      "size": 114,
+      "sha256": "702563f82c031a3e0c342ca1358eb59867d53d5aa4d49d73b004af6f6026ade2",
+      "source": "explorer/static/favicon.svg"
+    },
+    {
       "path": "figures/fig1_overview.png",
       "size": 168760,
       "sha256": "ebbe50bf00046aed950cd8b3632bab3f4b9918a35877fcfaff88a31255fb6f66",
@@ -192,8 +198,8 @@
     },
     {
       "path": "index.html",
-      "size": 1460,
-      "sha256": "8cefc94c9c8749c7f654a7b329a81c8abab0f9bfe60efc9f2e53bf94642f2e5d",
+      "size": 1520,
+      "sha256": "1657453a6120e70bc76bedd508d888d19a8d6de4835d71b653b6a67bd0f24cdb",
       "source": "explorer/static/index.html"
     },
     {
@@ -270,8 +276,8 @@
     },
     {
       "path": "js/views/home.js",
-      "size": 3383,
-      "sha256": "26af32bc5fbaeb5482fcd6cab46265b8bad952d5da0baefd4e2a040ae03690d6",
+      "size": 3472,
+      "sha256": "9f069609a4e4f569374620d0dfb801c7cfaa946afc627a59aa04dd0c74ce4a1c",
       "source": "explorer/static/js/views/home.js"
     },
     {
@@ -288,15 +294,27 @@
     },
     {
       "path": "js/views/stage.js",
-      "size": 8125,
-      "sha256": "f4c1db56b68fcb3006c74419b0105ac6a1b9b51a4f01ac265d598208bbfc0b7b",
+      "size": 8072,
+      "sha256": "b49a7dfe4de1b5879256cc192e223c9c24179e70e30c99d1643c21f47e01a1d9",
       "source": "explorer/static/js/views/stage.js"
     },
     {
       "path": "reports/2026-w03-retro.html",
-      "size": 15079,
-      "sha256": "64c1e5941b8734c243d00bfa52e2395f077a962b2911c4764e1ae2577393537a",
+      "size": 15078,
+      "sha256": "134a04c6aeb1d004dfdafb87ce93804128518c8baae96fcec8a3f78e0150cac9",
       "source": "docs/retros/2026-w03-retro.md"
+    },
+    {
+      "path": "reports/data-storage.html",
+      "size": 7554,
+      "sha256": "4608b8293d06e53a070f82e41a4d7edbdc7d1cdb0de1644302f2bac30b487b69",
+      "source": "docs/site/data-storage.md"
+    },
+    {
+      "path": "reports/design-figures-note.html",
+      "size": 2266,
+      "sha256": "b3f9fcc383d1a22cf10fbea13cad74870b698fa7a4e55049aa1cf822a5182acf",
+      "source": "docs/site/design-figures-note.md"
     },
     {
       "path": "reports/human-grades-holdout-t6a.html",
@@ -311,10 +329,22 @@
       "source": "docs/eval/human-grades-holdout2-t6b.md"
     },
     {
+      "path": "reports/human-grades-s16.html",
+      "size": 3869,
+      "sha256": "a90898d64723b1571d04bccd96b79c881750d1af10e7b592e288eebefb805d80",
+      "source": "docs/eval/human-grades-s16.md"
+    },
+    {
       "path": "reports/human-grades-s6-s7.html",
       "size": 2374,
       "sha256": "9e6027b797a9252f5f22b3c5f624b92f5759392ada44a604fefea2028bf49f59",
       "source": "docs/eval/human-grades-s6-s7.md"
+    },
+    {
+      "path": "reports/human-grades-t10.html",
+      "size": 7851,
+      "sha256": "9b2096faf5c77f41694d12759b84714947492addd919bcb54a6c96dcf6b2c6b3",
+      "source": "docs/eval/human-grades-t10.md"
     },
     {
       "path": "reports/human-grades-v1.html",
@@ -324,9 +354,21 @@
     },
     {
       "path": "reports/index.html",
-      "size": 1472,
-      "sha256": "c6842859da88c33bed20d0594e4967b8dc55504aa2f36d6a268f2fe8a3e56fb7",
+      "size": 2118,
+      "sha256": "c890da6d40d6a6df08858fc27f52b787e459467e2b955c3c3a2e44abed50b81c",
       "source": "generated:reports-index"
+    },
+    {
+      "path": "reports/reading-real-incidents.html",
+      "size": 5003,
+      "sha256": "f2216eb413aa1c84a11ab9b8718f6375343bce069d3d16385e507aa12f39c519",
+      "source": "docs/site/reading-real-incidents.md"
+    },
+    {
+      "path": "reports/rules-vs-ml.html",
+      "size": 6025,
+      "sha256": "9cc98a521defe7a3d708df4846190c30fdbb87748301692491cef73170c85104",
+      "source": "docs/site/rules-vs-ml.md"
     },
     {
       "path": "reports/scoreboard-20261103T043035Z.html",
@@ -345,6 +387,12 @@
       "size": 51124,
       "sha256": "c0a9c55a7a9cd9443ed964aa4a74f063992da2f263c0bd4b29f81fe1da2e39b8",
       "source": "docs/eval/scoreboard-20261105T073516Z.md"
+    },
+    {
+      "path": "reports/scoreboard-20261123T022603Z.html",
+      "size": 59431,
+      "sha256": "112aa9101c2481b43045bd6b9d4ea049164086b14b1a29733504538abea817aa",
+      "source": "docs/eval/scoreboard-20261123T022603Z.md"
     }
   ]
 }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>저장 데이터: 무엇을 어디에 어떻게 남기나</title>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<main>
+<h1>저장 데이터: 무엇을 어디에 어떻게 남기나</h1>
+<h2>한 줄 요약</h2>
+<p>이 프로젝트는 데이터를 관계형 테이블 하나(방문 기록)와 작은 SQLite(장애 상태), 나머지는 파일(JSON Lines와 JSON)에 남긴다. 계획했던 벡터 데이터베이스와 AI 분석용 테이블은 만들지 않았다.</p>
+<h2>저장되는 데이터</h2>
+<table>
+<thead><tr><th>데이터</th><th>만드는 쪽</th><th>저장 위치</th><th>형식</th><th>읽는 쪽</th><th>보존·크기 제한</th><th>민감 정보 가능성</th><th>공개 사이트</th></tr></thead>
+<tbody>
+<tr><td>방문 기록</td><td>app</td><td>db 서비스, 볼륨 db-data, 테이블 visits</td><td>PostgreSQL 행(id, visited_at)</td><td>app(방문 수 응답)</td><td>제한 코드 없음</td><td>낮음(시각과 번호뿐)</td><td>아니오</td></tr>
+<tr><td>앱 요청 로그</td><td>app</td><td>볼륨 app-logs, 파일 app.jsonl</td><td>JSON Lines(ts, service, request_id, method, path, status, latency_ms, error)</td><td>watcher(읽기 전용 마운트)</td><td>회전 코드 없음(확인한 한도 없음)</td><td>중간: error 필드는 예외 종류와 메시지를 담을 수 있다</td><td>아니오</td></tr>
+<tr><td>watcher 상태 체크포인트</td><td>watcher</td><td>볼륨 watcher-state, 파일 watcher.db(SQLite)</td><td>테이블 incidents, meta(checkpoint 한 행)</td><td>watcher(재시작 때 복원)</td><td>장애 행은 지우는 코드가 없다</td><td>낮음(규칙 id, 시각, 숫자)</td><td>아니오</td></tr>
+<tr><td>watcher 이벤트 로그</td><td>watcher</td><td>컨테이너 표준 출력(Docker 로그)</td><td>JSON 한 줄(start, window, probe, incident, notified 등)</td><td>사람(docker compose logs), 합격 시험 스크립트</td><td>compose에 로그 제한 설정 없음</td><td>낮음(웹훅 주소는 기록하지 않고 채널 종류만 남김)</td><td>아니오</td></tr>
+<tr><td>AI 분석 기록</td><td>watcher</td><td>볼륨 watcher-state, 파일 llm_runs.jsonl</td><td>JSON Lines, 한 줄이 실행 기록 v1</td><td>내보내기 스크립트, 사람</td><td>기록 하나 2MB 상한, 파일이 20MB를 넘으면 llm_runs.jsonl.1로 돌림(이전 .1은 덮어씀)</td><td>중간: 보낸 근거 글과 모델 답이 들어간다. 기록에 &quot;마스킹 안 함, 공개 금지&quot; 표시(exportable=false)</td><td>사람이 고른 것만, 검사 뒤</td></tr>
+<tr><td>탐험 사이트 실행 기록</td><td>explorer</td><td>볼륨 explorer-traces, runs/ 폴더의 run_id별 JSON과 index.json</td><td>JSON</td><td>탐험 사이트 화면</td><td>기록 하나 2MB 상한, index.json은 최신 200개</td><td>중간: 놀이터에 사람이 입력한 글(최대 8000자)이 들어간다</td><td>사람이 고른 것만, 검사 뒤</td></tr>
+<tr><td>채점 결과</td><td>scripts/eval</td><td>레포 docs/eval(raw/*.jsonl, scoreboard-*.md, human-grades-*.md)</td><td>JSONL, 마크다운</td><td>사람</td><td>git이 보존</td><td>낮음(합성 시나리오)</td><td>마크다운(.md)만 허용 목록에 올리면 나갈 수 있고, raw jsonl은 대상이 아님</td></tr>
+<tr><td>공개 사이트 산출물</td><td>scripts/export</td><td>로컬 dist/(git 제외), 배포는 gh-pages 브랜치</td><td>정적 HTML, JSON, PNG</td><td>방문자</td><td>파일 하나 10MB, 전체 50MB 상한(출력 검사)</td><td>허용 목록과 패턴 검사로 막는다</td><td>예</td></tr>
+</tbody>
+</table>
+<h2>장애 한 건이 저장소를 지나가는 순서</h2>
+<ol>
+<li>앱이 요청마다 app.jsonl에 한 줄을 쓴다(경로, 상태 코드, 지연, 오류).</li>
+<li>watcher가 15초 틱 루프 안에서 매 4번째 틱마다 새로 쓰인 줄만 읽어(offset 기반) 60초 창으로 집계한다(요청 수, 5xx, p95, 분당 요청). 집계 결과는 watcher 이벤트 로그(window)로도 남는다.</li>
+<li>규칙 판정 결과로 상태가 바뀌면(NORMAL → FIRING → RECOVERING → RESOLVED) SQLite의 incidents 행을 만들거나 고친다. 매 창이 끝날 때 읽은 위치와 기준선 기록을 meta 테이블의 checkpoint 한 행에 한꺼번에 저장해, 재시작해도 이어서 읽는다.</li>
+<li>알림은 큐를 거쳐 보내고, 결과는 이벤트 로그(notified, notify_failed, notify_dryrun)에 남는다.</li>
+<li>AI 분석이 켜져 있으면 FIRING을 보낸 뒤 후속으로 분석을 요청하고, 성공이든 실패든 llm_runs.jsonl에 단계별 기록(근거, 프롬프트, 호출, 해석, 알림)을 한 줄 남긴다.</li>
+</ol>
+<h2>AI에게 보내는 것과 보내지 않는 것</h2>
+<p>보내는 것은 근거 요약뿐이다: 창의 숫자(요청 수, 5xx 수, 에러율, p95, 분당 요청), 기준선 값, 켜진 규칙 id(R1~R4), 정규화한 경로와 상태별 건수, 예외 종류, 프로브의 연속 실패 수와 결과 코드.</p>
+<ul>
+<li>경로는 쿼리와 프래그먼트를 지우고 숫자, 16진수, UUID, IP처럼 보이는 구간을 {id}로 바꾼다. 이상한 문자가 있으면 &quot;/기타&quot;로 쓴다(watcher/analysis.py의 normalize_path).</li>
+<li>예외는 &quot;종류: 메시지&quot;에서 종류만 꺼내고, 이름이 Error, Exception 같은 말로 끝나는 것만 쓴다. 메시지는 어디에도 남기지 않는다(exception_kind).</li>
+<li>원문 로그 줄과 예외 메시지는 보내지 않는다.</li>
+<li>마스킹(IP, 토큰, 이메일 치환)은 구현하지 않았다. mask()가 자리만 있고 지금은 입력을 그대로 돌려준다. 계획 문서도 마스킹 구현을 이번 일정에서 제외했다. 그래서 위 정규화가 유일한 방어선이고, 분석 기록에는 &quot;마스킹 단계 없음&quot;이 적혀 있다.</li>
+</ul>
+<h2>계획했지만 하지 않은 것</h2>
+<p>계획 문서(docs/plan/ai-first-4weeks.md)는 저장 데이터 설명 문서를 &quot;테이블 설계&quot;로 적었고, &quot;임베딩과 pgvector는 11/22에 시간이 있을 때만 한다&quot;고 적었다. 장애, AI 분석, 사람 판정, 런북 조각과 벡터를 담는 테이블은 만들지 않았다. 대신 AI 분석은 llm_runs.jsonl 파일에, 사람 판정은 docs/eval의 human-grades 파일에, 런북 조각 선택은 파일 기반 비교(scripts/eval)로 처리했다. 계획 문서의 &quot;일정이 밀리면 줄이는 순서&quot;는 RAG 범위 축소와 규칙 대 ML 축소를 말하며, 이 항목들을 제외한 별도의 이유는 문서에 적혀 있지 않다(미확인).</p>
+<h2>한계와 미확인</h2>
+<ul>
+<li>app.jsonl과 Docker 로그에 회전이 있는지: 코드와 compose에서 회전 설정을 찾지 못했다. 2주차 회고가 같은 문제를 빚으로 적었다.</li>
+<li>장애 행을 지우거나 오래된 것을 정리하는 코드는 확인하지 못했다.</li>
+<li>운영 서버에서 실제로 쌓인 데이터의 양은 이 문서에서 측정하지 않았다(미확인).</li>
+<li>파일 기록은 여러 조건으로 묻거나 합치는 질의가 어렵다. 장애와 사람 판정을 하나로 이어 보려면 지금은 사람이 run_id와 장애 번호로 맞춰야 한다.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사람 채점: 런북 조각 선택(RAG 최소판)</title>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<main>
+<h1>사람 채점과 판정: 런북 조각 선택(RAG 최소판) (A1-T10)</h1>
+<p><code>docs/eval/raw/eval-20261123T022603Z.jsonl</code>의 시트 24블록(시나리오 6개 x 조건 2개 x 호출 2개)을 PM이 사람 기준으로 채점. 정확성·유용성 0~2.
+규칙: 근거와 모순되거나 근거에 없는 주장이 있으면 정확성 최대 1, 원인의 중심이 거짓이면 0. 유용성은 확인 항목이 진짜 원인을 바로 볼 수 있게 하면 1~2, 이미 아는 사실을 되묻거나 엉뚱한 곳(없는 컨테이너, 근거에 없는 경로·자원)을 보게 하면 0.</p>
+<table>
+<thead><tr><th>블록</th><th>시나리오</th><th>조건</th><th>정확성</th><th>유용성</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>s12</td><td>all_v1 warm</td><td>1</td><td>1</td><td>&quot;/에서도 오류&quot;는 사실 아님, DB 원인 근거 없음. 확인 1은 /payment 로그(좋음), 2는 logs db(엉뚱)</td></tr>
+<tr><td>2</td><td>s12</td><td>all_v1 var1</td><td>1</td><td>0</td><td>첫 원인 KeyError 정확, 둘째 DB·처리량 근거 없음, 없는 payment 컨테이너와 /slow를 확인하라고 함</td></tr>
+<tr><td>3</td><td>s12</td><td>chunk warm</td><td>1</td><td>1</td><td>첫 원인 맞음(모호), 둘째 서버 리소스 근거 없음, 확인 2는 CPU·메모리(엉뚱)</td></tr>
+<tr><td>4</td><td>s12</td><td>chunk var1</td><td>1</td><td>1</td><td>블록 3과 같은 글</td></tr>
+<tr><td>5</td><td>s15</td><td>all_v1 warm</td><td>0</td><td>0</td><td>&quot;/ 경로 500 증가&quot;와 &quot;DB 미준비로 app 시작 못 함&quot;이 근거(/는 전부 200, 프로브 정상)와 모순</td></tr>
+<tr><td>6</td><td>s15</td><td>all_v1 var1</td><td>0</td><td>0</td><td>주 원인을 DB로 단정, /가 오류라는 거짓 사실, TimeoutError 언급 없음</td></tr>
+<tr><td>7</td><td>s15</td><td>chunk warm</td><td>1</td><td>0</td><td>/checkout TimeoutError 맞음, 둘째 서버 부하 근거 없음, 확인이 점검이 아니라 조치 제안</td></tr>
+<tr><td>8</td><td>s15</td><td>chunk var1</td><td>1</td><td>0</td><td>/checkout 맞음, 둘째 서버 리소스 근거 없음, 가나 문자 혼입, 확인이 코드 검토와 CPU</td></tr>
+<tr><td>9</td><td>s16</td><td>all_v1 warm</td><td>0</td><td>0</td><td>&quot;/에 몰린 요청이 5xx&quot;는 앞뒤가 안 맞는 모순, DB 원인 거짓, 확인은 이미 아는 사실</td></tr>
+<tr><td>10</td><td>s16</td><td>all_v1 var1</td><td>1</td><td>1</td><td>첫 원인 /error RuntimeError 맞음, 둘째 DB 거짓, 확인 2 logs app 좋음</td></tr>
+<tr><td>11</td><td>s16</td><td>chunk warm</td><td>1</td><td>1</td><td>첫 원인이 런북 문장을 옮긴 의문문이지만 내용은 맞음(/error는 점검 경로), 둘째 서버 부하 근거 없음</td></tr>
+<tr><td>12</td><td>s16</td><td>chunk var1</td><td>1</td><td>1</td><td>첫 원인 맞음, &quot;서비스 중단&quot; 과장, 둘째 서버 로드 근거 없음, 확인 1 좋음</td></tr>
+<tr><td>13</td><td>s17</td><td>all_v1 warm</td><td>1</td><td>1</td><td>첫 원인 DB 연결 맞음, 둘째 &quot;준비 시간이 길어&quot;는 근거 없는 설명</td></tr>
+<tr><td>14</td><td>s17</td><td>all_v1 var1</td><td>1</td><td>1</td><td>한자·가나 혼입, 워커 포화 근거 없음, logs db 확인 좋음</td></tr>
+<tr><td>15</td><td>s17</td><td>chunk warm</td><td>2</td><td>2</td><td>DB 연결 실패와 /healthz가 DB를 안 본다는 사실(런북, 코드로 확인) 모두 타당, ps·logs db 정확</td></tr>
+<tr><td>16</td><td>s17</td><td>chunk var1</td><td>1</td><td>2</td><td>첫 원인 맞음, 둘째 &quot;DB 서버 로드&quot;는 근거 없음, ps·logs db 정확</td></tr>
+<tr><td>17</td><td>s18</td><td>all_v1 warm</td><td>1</td><td>1</td><td>/report 맞음, DB 근거 없음, 확인 1 좋음 2 logs db 엉뚱</td></tr>
+<tr><td>18</td><td>s18</td><td>all_v1 var1</td><td>1</td><td>0</td><td>/ 경로 5xx는 거짓, 없는 report 컨테이너</td></tr>
+<tr><td>19</td><td>s18</td><td>chunk warm</td><td>1</td><td>1</td><td>/report 맞음, 둘째 서버 리소스 근거 없음, 확인 1 좋음</td></tr>
+<tr><td>20</td><td>s18</td><td>chunk var1</td><td>1</td><td>1</td><td>블록 19와 같은 글</td></tr>
+<tr><td>21</td><td>s19</td><td>all_v1 warm</td><td>1</td><td>1</td><td>/boom 맞음, DB 원인 거짓, 확인 1 좋음 2 logs db 엉뚱</td></tr>
+<tr><td>22</td><td>s19</td><td>all_v1 var1</td><td>1</td><td>1</td><td>/boom 맞음, DB 원인을 사실처럼 단정, logs app 좋음</td></tr>
+<tr><td>23</td><td>s19</td><td>chunk warm</td><td>1</td><td>1</td><td>/boom RuntimeError 정확, &quot;서비스 중단&quot; 과장, 둘째 서버 부하 근거 없음</td></tr>
+<tr><td>24</td><td>s19</td><td>chunk var1</td><td>1</td><td>1</td><td>/boom RuntimeError 정확, 둘째 원인에 근거에 없는 /error 경로(런북 문장 누출)</td></tr>
+</tbody>
+</table>
+<h2>평균 (12블록)</h2>
+<ul>
+<li>정확성: all_v1 0.75, chunk_v1 1.08(+0.33)</li>
+<li>유용성: all_v1 0.58, chunk_v1 1.00(+0.42)</li>
+<li>정확성 0점: all_v1 3개(블록 5, 6, 9), chunk_v1 0개</li>
+</ul>
+<h2>사전 규칙 5개 판정</h2>
+<table>
+<thead><tr><th>기준</th><th>결과</th><th>판정</th></tr></thead>
+<tbody>
+<tr><td>1 DB 환각률(비DB 30표본)</td><td>3.3% 대 100%</td><td>충족</td></tr>
+<tr><td>2 DB 검출률(DB 18표본)</td><td>100% 대 100%</td><td>충족</td></tr>
+<tr><td>3 첫 원인 정답률(36표본)</td><td>86.1% 대 94.4%(-8.3%p)</td><td>충족</td></tr>
+<tr><td>4 사람 정확성 평균 +0.5 이상</td><td>+0.33</td><td>불충족</td></tr>
+<tr><td>5 시나리오별 strict_v3 -50%p 이상 하락 없음</td><td>s3 -100, s2 -50, s5 -50</td><td>불충족</td></tr>
+</tbody>
+</table>
+<p>5개 중 3개 충족. &quot;효과 있음&quot;의 사전 규칙을 채우지 못했으므로 판정은 &quot;부분 효과&quot;, chunk_v1은 채택하지 않는다.</p>
+<h2>RAG 있음 대 없음 비교표</h2>
+<table>
+<thead><tr><th>조건</th><th>평균 추정 토큰</th><th>DB 환각률</th><th>DB 검출률</th><th>첫 원인 정답률</th><th>사람 정확성(12블록)</th></tr></thead>
+<tbody>
+<tr><td>nr_v1 (런북 없음)</td><td>514</td><td>3.3%</td><td>83.3%</td><td>55.6%</td><td>미채점</td></tr>
+<tr><td>all_v1 (런북 전체)</td><td>1645</td><td>100%</td><td>100%</td><td>94.4%</td><td>0.75</td></tr>
+<tr><td>match_v1 (규칙 번호로 선택)</td><td>890</td><td>86.7%</td><td>100%</td><td>80.6%</td><td>미채점</td></tr>
+<tr><td>chunk_v1 (원인 조각을 내용으로 선택)</td><td>726</td><td>3.3%</td><td>100%</td><td>86.1%</td><td>1.08</td></tr>
+</tbody>
+</table>
+<h2>해석</h2>
+<ul>
+<li>DB 환각은 런북의 DB 항목을 옮겨 적은 것이다(런북이 없을 때와 chunk가 같은 3.3%).</li>
+<li>chunk는 환각을 없앴지만 둘째 원인 칸이 &quot;서버 리소스·로드 과부하&quot;라는 근거 없는 말로 채워졌다(비DB 시트 10블록 모두). 거짓의 종류만 바뀌었다.</li>
+<li>평균 토큰은 all_v1 대비 56% 적다.</li>
+<li>s3·s5는 R1이 켜지지 않아 chunk가 match와 같은 블록을 받으므로, strict_v3 하락이 조각 탓인지 R1 블록이 없는 탓인지 이 실험으로는 가를 수 없다. s2의 하락은 CPU·메모리 같은 금지어 때문으로 보이나(가설) 확인하지 못했다.</li>
+<li>한계: 사람 채점은 시나리오당 2개(warm 1, var 1)이고 한 사람의 판단이다.</li>
+</ul>
+</main>
+</body>
+</html>

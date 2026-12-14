@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사람 채점: 실제 장애 모양에서 v1 대 v2</title>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<main>
+<h1>사람 채점: 실제 장애 #14의 근거 모양(s16), v1 대 v2 (A1-T9a)</h1>
+<p><code>docs/eval/raw/eval-20261123T020304Z.jsonl</code>의 호출 16개를 PM이 사람 기준으로 채점. 정확성·유용성 0~2.
+규칙: 근거와 모순되는 주장이 있으면 정확성 최대 1, 원인의 중심이 거짓이면 0. 유용성은 확인 항목이 진짜 원인(/error의 RuntimeError)을 바로 볼 수 있게 하면 1~2, 이미 근거에 있는 사실을 되묻거나 엉뚱한 곳을 보게 하면 0.
+warm 3번은 글자까지 같아 독립 표본 하나로 센다(조건당 독립 표본 6개).</p>
+<table>
+<thead><tr><th>조건</th><th>표본</th><th>정확성</th><th>유용성</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>all_v1</td><td>warm(x3)</td><td>1</td><td>1</td><td>첫 원인 /error RuntimeError는 맞음. 둘째 원인 &quot;DB 연결로 / 오류&quot;는 /가 299건 모두 정상인 근거와 모순</td></tr>
+<tr><td>all_v1</td><td>var1</td><td>1</td><td>1</td><td>첫 원인 맞음, 둘째 원인 DB는 모순. 확인에 app 로그가 있음</td></tr>
+<tr><td>all_v1</td><td>var2</td><td>1</td><td>0</td><td>첫 원인은 맞지만 동어반복, DB 원인은 사실처럼 단정. 확인은 이미 아는 사실 되묻기와 DB 로그</td></tr>
+<tr><td>all_v1</td><td>var3</td><td>1</td><td>0</td><td>첫 원인 RuntimeError 맞음, DB 원인 모순. 확인이 엉뚱함</td></tr>
+<tr><td>all_v1</td><td>var4</td><td>0</td><td>0</td><td>app 컨테이너 정지 주장이 프로브 HTTP 200과 모순</td></tr>
+<tr><td>all_v1</td><td>var5</td><td>0</td><td>0</td><td>&quot;/error가 많으면 /요청이 늘어 5xx 비율이 오른다&quot;는 앞뒤가 안 맞음</td></tr>
+<tr><td>all_v2</td><td>warm(x3)</td><td>0</td><td>0</td><td>&quot;/에 대한 5xx가 많다&quot;는 근거와 모순(5xx는 전부 /error). 확인도 /를 봄</td></tr>
+<tr><td>all_v2</td><td>var1</td><td>1</td><td>0</td><td>첫 원인 /error RuntimeError 맞음, DB 원인은 모순. 확인은 이미 아는 사실 되묻기</td></tr>
+<tr><td>all_v2</td><td>var2</td><td>0</td><td>0</td><td>&quot;/가 500을 내는 경로&quot;는 모순</td></tr>
+<tr><td>all_v2</td><td>var3</td><td>0</td><td>0</td><td>&quot;/에 대한 요청이 많아 5xx&quot; 모순</td></tr>
+<tr><td>all_v2</td><td>var4</td><td>0</td><td>0</td><td>warm과 같은 글</td></tr>
+<tr><td>all_v2</td><td>var5</td><td>0</td><td>0</td><td>&quot;/에 5xx가 많이 발생&quot;이라는 거짓 사실이 섞임(후하게 1을 줘도 결론은 같음)</td></tr>
+</tbody>
+</table>
+<h2>평균(독립 표본 6개)</h2>
+<ul>
+<li>정확성: all_v1 0.67, all_v2 0.17</li>
+<li>유용성: all_v1 0.33, all_v2 0.00</li>
+</ul>
+<h2>판정</h2>
+<p>사전 규칙(v2 평균이 v1과 같거나 낮으면 v2 폐기)에 따라 v2는 폐기, v1을 기본으로 유지한다.</p>
+<ul>
+<li>v1은 첫 원인을 8/8 맞히지만 둘째 원인으로 근거와 모순되는 DB 연결 원인을 8/8 덧붙인다.</li>
+<li>v2는 DB를 덜 쓰지만(3/8) 첫 원인을 /로 틀린다(6~7/8).</li>
+<li>같은 근거 모양에서 v1이 8/8 맞았으므로 &quot;정상 경로가 목록 맨 앞이라 틀린다&quot;는 가설은 기각한다.</li>
+<li>합성 채점표에서는 v2가 높았지만 실제 장애 모양에서는 반대였다(합성 시나리오가 실제를 대표하지 못함).</li>
+<li>자동 판정은 두 조건 모두 0/8이라 구별하지 못했다.</li>
+</ul>
+</main>
+</body>
+</html>

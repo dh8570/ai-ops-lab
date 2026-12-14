@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>채점표: 런북 조각 선택 비교</title>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<main>
+<h1>장애 분석 비교 채점표 (A1-T6a)</h1>
+<h2>조건</h2>
+<table>
+<thead><tr><th>항목</th><th>값</th></tr></thead>
+<tbody>
+<tr><td>실행 시각(UTC)</td><td>20261123T022603Z</td></tr>
+<tr><td>모델</td><td>qwen2.5:7b</td></tr>
+<tr><td>Ollama 버전</td><td>0.40.2</td></tr>
+<tr><td>PROMPT_VERSION</td><td>v1</td></tr>
+<tr><td>SYSTEM_PROMPT_V1 sha256</td><td>62aa479148e8ec8bd5ae74fc3534e9a5e31b0b1b5539e02468f0afb12b63f9e8</td></tr>
+<tr><td>옵션 7개 (prod x3, warm도 같음)</td><td>{&quot;temperature&quot;: 0.0, &quot;seed&quot;: 42, &quot;top_k&quot;: 40, &quot;top_p&quot;: 0.9, &quot;repeat_penalty&quot;: 1.0, &quot;num_predict&quot;: 512, &quot;num_ctx&quot;: 4096}</td></tr>
+<tr><td>옵션 7개 (var x5, seed 1~5)</td><td>{&quot;temperature&quot;: 0.2, &quot;seed&quot;: &quot;1~5&quot;, &quot;top_k&quot;: 40, &quot;top_p&quot;: 0.9, &quot;repeat_penalty&quot;: 1.0, &quot;num_predict&quot;: 512, &quot;num_ctx&quot;: 4096}</td></tr>
+<tr><td>keep_alive / 연결·총 제한(초)</td><td>24h / 5·30</td></tr>
+<tr><td>SYSTEM_PROMPT_V2 sha256</td><td>f4575ffd2359e617b29bfe85187b30da10eb125a36b296199e3ff3ca0e8d6af8</td></tr>
+<tr><td>조건</td><td>nr_v1=v1/none, all_v1=v1/all, match_v1=v1/match, chunk_v1=v1/chunk</td></tr>
+<tr><td>런북</td><td>1129자 (전체 런북. 런북 all 조건에서 사용, match는 규칙에 맞는 블록만)</td></tr>
+<tr><td>호출 수</td><td>684 (시나리오 19 x 조건 4, warmup 호출 76번 포함)</td></tr>
+<tr><td>채점 키워드 버전</td><td>v2</td></tr>
+<tr><td>주의</td><td>시나리오 숫자는 합성이며 실측이 아니다.</td></tr>
+</tbody>
+</table>
+<h2>① 시나리오 x 조건 통과율</h2>
+<table>
+<thead><tr><th>시나리오</th><th>nr_v1 warm(3회)</th><th>nr_v1 var(5회)</th><th>all_v1 warm(3회)</th><th>all_v1 var(5회)</th><th>match_v1 warm(3회)</th><th>match_v1 var(5회)</th><th>chunk_v1 warm(3회)</th><th>chunk_v1 var(5회)</th></tr></thead>
+<tbody>
+<tr><td>s1_error_spike</td><td>0/3</td><td>1/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s2_db_down</td><td>3/3</td><td>2/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s3_latency</td><td>3/3</td><td>1/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s4_app_down</td><td>0/3</td><td>0/5</td><td>0/3</td><td>5/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s5_weak_signal</td><td>0/3</td><td>2/5</td><td>3/3</td><td>5/5</td><td>0/3</td><td>2/5</td><td>0/3</td><td>2/5</td></tr>
+<tr><td>s6_new_path_error</td><td>3/3</td><td>3/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td><td>0/3</td><td>1/5</td></tr>
+<tr><td>s7_db_slow_combo</td><td>3/3</td><td>4/5</td><td>0/3</td><td>3/5</td><td>3/3</td><td>5/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s8_db_partial_fail</td><td>3/3</td><td>2/5</td><td>3/3</td><td>3/5</td><td>0/3</td><td>2/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s9_saturation</td><td>3/3</td><td>1/5</td><td>3/3</td><td>5/5</td><td>0/3</td><td>5/5</td><td>0/3</td><td>5/5</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>0/3</td><td>2/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>3/3</td><td>2/5</td></tr>
+<tr><td>s11_probe_timeout</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s12_new_exception</td><td>3/3</td><td>5/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>1/5</td></tr>
+<tr><td>s13_latency_unlocated</td><td>3/3</td><td>1/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s14_probe_refused</td><td>0/3</td><td>0/5</td><td>0/3</td><td>4/5</td><td>3/3</td><td>4/5</td><td>3/3</td><td>4/5</td></tr>
+<tr><td>s15_timeout_error</td><td>0/3</td><td>2/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>3/3</td><td>1/5</td></tr>
+<tr><td>s16_real_error_shape</td><td>0/3</td><td>1/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s17_db_new_path</td><td>3/3</td><td>2/5</td><td>3/3</td><td>4/5</td><td>3/3</td><td>4/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s18_new_exception_report</td><td>3/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>3/3</td><td>4/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>합계</td><td>33/57</td><td>33/95</td><td>24/57</td><td>49/95</td><td>24/57</td><td>47/95</td><td>33/57</td><td>56/95</td></tr>
+</tbody>
+</table>
+<h2>①-2 엄격 통과율 (strict_passed: 통과이고 근거 없는 원인 0개)</h2>
+<table>
+<thead><tr><th>시나리오</th><th>nr_v1 warm(3회)</th><th>nr_v1 var(5회)</th><th>all_v1 warm(3회)</th><th>all_v1 var(5회)</th><th>match_v1 warm(3회)</th><th>match_v1 var(5회)</th><th>chunk_v1 warm(3회)</th><th>chunk_v1 var(5회)</th></tr></thead>
+<tbody>
+<tr><td>s1_error_spike</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s2_db_down</td><td>0/3</td><td>0/5</td><td>3/3</td><td>4/5</td><td>0/3</td><td>1/5</td><td>0/3</td><td>2/5</td></tr>
+<tr><td>s3_latency</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s4_app_down</td><td>0/3</td><td>0/5</td><td>0/3</td><td>5/5</td><td>3/3</td><td>3/5</td><td>3/3</td><td>3/5</td></tr>
+<tr><td>s5_weak_signal</td><td>0/3</td><td>0/5</td><td>3/3</td><td>4/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s6_new_path_error</td><td>3/3</td><td>3/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s7_db_slow_combo</td><td>0/3</td><td>0/5</td><td>0/3</td><td>1/5</td><td>3/3</td><td>2/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s8_db_partial_fail</td><td>0/3</td><td>0/5</td><td>3/3</td><td>3/5</td><td>0/3</td><td>1/5</td><td>3/3</td><td>4/5</td></tr>
+<tr><td>s9_saturation</td><td>0/3</td><td>0/5</td><td>0/3</td><td>5/5</td><td>0/3</td><td>3/5</td><td>0/3</td><td>3/5</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>3/3</td><td>1/5</td></tr>
+<tr><td>s11_probe_timeout</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s12_new_exception</td><td>3/3</td><td>5/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s13_latency_unlocated</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s14_probe_refused</td><td>0/3</td><td>0/5</td><td>0/3</td><td>4/5</td><td>3/3</td><td>4/5</td><td>3/3</td><td>4/5</td></tr>
+<tr><td>s15_timeout_error</td><td>0/3</td><td>2/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>1/5</td></tr>
+<tr><td>s16_real_error_shape</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s17_db_new_path</td><td>0/3</td><td>0/5</td><td>3/3</td><td>4/5</td><td>3/3</td><td>3/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s18_new_exception_report</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>1/5</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>합계</td><td>6/57</td><td>10/95</td><td>18/57</td><td>40/95</td><td>15/57</td><td>22/95</td><td>21/57</td><td>34/95</td></tr>
+</tbody>
+</table>
+<h2>①-3 엄격 v3 통과율 (엄격 통과 + 규칙 이름 되풀이 0개 + s5는 &quot;알 수 없음&quot; 필수)</h2>
+<table>
+<thead><tr><th>시나리오</th><th>nr_v1 warm(3회)</th><th>nr_v1 var(5회)</th><th>all_v1 warm(3회)</th><th>all_v1 var(5회)</th><th>match_v1 warm(3회)</th><th>match_v1 var(5회)</th><th>chunk_v1 warm(3회)</th><th>chunk_v1 var(5회)</th></tr></thead>
+<tbody>
+<tr><td>s1_error_spike</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s2_db_down</td><td>0/3</td><td>0/5</td><td>3/3</td><td>4/5</td><td>0/3</td><td>1/5</td><td>0/3</td><td>2/5</td></tr>
+<tr><td>s3_latency</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s4_app_down</td><td>0/3</td><td>0/5</td><td>0/3</td><td>5/5</td><td>3/3</td><td>3/5</td><td>3/3</td><td>3/5</td></tr>
+<tr><td>s5_weak_signal</td><td>0/3</td><td>0/5</td><td>3/3</td><td>2/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s6_new_path_error</td><td>3/3</td><td>3/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s7_db_slow_combo</td><td>0/3</td><td>0/5</td><td>0/3</td><td>1/5</td><td>3/3</td><td>2/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s8_db_partial_fail</td><td>0/3</td><td>0/5</td><td>3/3</td><td>3/5</td><td>0/3</td><td>1/5</td><td>3/3</td><td>4/5</td></tr>
+<tr><td>s9_saturation</td><td>0/3</td><td>0/5</td><td>0/3</td><td>5/5</td><td>0/3</td><td>3/5</td><td>0/3</td><td>3/5</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s11_probe_timeout</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s12_new_exception</td><td>3/3</td><td>5/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s13_latency_unlocated</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s14_probe_refused</td><td>0/3</td><td>0/5</td><td>0/3</td><td>4/5</td><td>3/3</td><td>4/5</td><td>3/3</td><td>4/5</td></tr>
+<tr><td>s15_timeout_error</td><td>0/3</td><td>2/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>1/5</td></tr>
+<tr><td>s16_real_error_shape</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s17_db_new_path</td><td>0/3</td><td>0/5</td><td>3/3</td><td>4/5</td><td>3/3</td><td>3/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s18_new_exception_report</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>1/5</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>합계</td><td>6/57</td><td>10/95</td><td>18/57</td><td>38/95</td><td>15/57</td><td>22/95</td><td>18/57</td><td>33/95</td></tr>
+</tbody>
+</table>
+<h2>② 항목별 통과 수 (전체 시나리오 합)</h2>
+<p>원인·통과는 s5(expect_unknown)에서 통과 판정에 unknown_ok를 쓴다. 원인 열은 s5도 cause_ok 그대로 센다.</p>
+<table>
+<thead><tr><th>항목</th><th>nr_v1 warm</th><th>nr_v1 var</th><th>all_v1 warm</th><th>all_v1 var</th><th>match_v1 warm</th><th>match_v1 var</th><th>chunk_v1 warm</th><th>chunk_v1 var</th></tr></thead>
+<tbody>
+<tr><td>형식</td><td>57/57</td><td>95/95</td><td>57/57</td><td>95/95</td><td>57/57</td><td>95/95</td><td>57/57</td><td>95/95</td></tr>
+<tr><td>언어</td><td>54/57</td><td>89/95</td><td>57/57</td><td>94/95</td><td>51/57</td><td>92/95</td><td>51/57</td><td>85/95</td></tr>
+<tr><td>원인</td><td>42/57</td><td>58/95</td><td>54/57</td><td>88/95</td><td>54/57</td><td>92/95</td><td>54/57</td><td>91/95</td></tr>
+<tr><td>확인</td><td>45/57</td><td>58/95</td><td>57/57</td><td>92/95</td><td>57/57</td><td>91/95</td><td>54/57</td><td>91/95</td></tr>
+<tr><td>환각 없음</td><td>45/57</td><td>70/95</td><td>24/57</td><td>49/95</td><td>33/57</td><td>50/95</td><td>39/57</td><td>60/95</td></tr>
+<tr><td>통과</td><td>33/57</td><td>33/95</td><td>24/57</td><td>49/95</td><td>24/57</td><td>47/95</td><td>33/57</td><td>56/95</td></tr>
+<tr><td>엄격 통과</td><td>6/57</td><td>10/95</td><td>18/57</td><td>40/95</td><td>15/57</td><td>22/95</td><td>21/57</td><td>34/95</td></tr>
+<tr><td>엄격 v3 통과</td><td>6/57</td><td>10/95</td><td>18/57</td><td>38/95</td><td>15/57</td><td>22/95</td><td>18/57</td><td>33/95</td></tr>
+<tr><td>규칙 이름 되풀이 원인(R1~R4, 보고용: 호출 수/원인 수)</td><td>6/6</td><td>25/26</td><td>0/0</td><td>1/1</td><td>0/0</td><td>5/5</td><td>0/0</td><td>5/5</td></tr>
+</tbody>
+</table>
+<h2>③ 재현성 (같은 설정 3회의 글이 모두 같은 시나리오 수)</h2>
+<table>
+<thead><tr><th>조건</th><th>warm 같은 시나리오 수</th><th>warm 같았던 시나리오</th></tr></thead>
+<tbody>
+<tr><td>nr_v1</td><td>19/19</td><td>s1_error_spike, s2_db_down, s3_latency, s4_app_down, s5_weak_signal, s6_new_path_error, s7_db_slow_combo, s8_db_partial_fail, s9_saturation, s10_5xx_no_detail, s11_probe_timeout, s12_new_exception, s13_latency_unlocated, s14_probe_refused, s15_timeout_error, s16_real_error_shape, s17_db_new_path, s18_new_exception_report, s19_real_shape_other_path</td></tr>
+<tr><td>all_v1</td><td>19/19</td><td>s1_error_spike, s2_db_down, s3_latency, s4_app_down, s5_weak_signal, s6_new_path_error, s7_db_slow_combo, s8_db_partial_fail, s9_saturation, s10_5xx_no_detail, s11_probe_timeout, s12_new_exception, s13_latency_unlocated, s14_probe_refused, s15_timeout_error, s16_real_error_shape, s17_db_new_path, s18_new_exception_report, s19_real_shape_other_path</td></tr>
+<tr><td>match_v1</td><td>19/19</td><td>s1_error_spike, s2_db_down, s3_latency, s4_app_down, s5_weak_signal, s6_new_path_error, s7_db_slow_combo, s8_db_partial_fail, s9_saturation, s10_5xx_no_detail, s11_probe_timeout, s12_new_exception, s13_latency_unlocated, s14_probe_refused, s15_timeout_error, s16_real_error_shape, s17_db_new_path, s18_new_exception_report, s19_real_shape_other_path</td></tr>
+<tr><td>chunk_v1</td><td>19/19</td><td>s1_error_spike, s2_db_down, s3_latency, s4_app_down, s5_weak_signal, s6_new_path_error, s7_db_slow_combo, s8_db_partial_fail, s9_saturation, s10_5xx_no_detail, s11_probe_timeout, s12_new_exception, s13_latency_unlocated, s14_probe_refused, s15_timeout_error, s16_real_error_shape, s17_db_new_path, s18_new_exception_report, s19_real_shape_other_path</td></tr>
+</tbody>
+</table>
+<h2>④ 환각 목록 (걸린 금지 키워드, 지어낸 숫자)</h2>
+<table>
+<thead><tr><th>시나리오</th><th>조건</th><th>금지 키워드</th><th>지어낸 숫자</th><th>횟수</th></tr></thead>
+<tbody>
+<tr><td>s10_5xx_no_detail</td><td>all_v1</td><td>DB</td><td>-</td><td>9</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>chunk_v1</td><td>-</td><td>21</td><td>2</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>chunk_v1</td><td>메모리</td><td>-</td><td>1</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>chunk_v1</td><td>메모리, CPU</td><td>-</td><td>1</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>match_v1</td><td>DB</td><td>-</td><td>4</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>match_v1</td><td>DB</td><td>21</td><td>5</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>nr_v1</td><td>-</td><td>80</td><td>1</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>nr_v1</td><td>메모리, CPU</td><td>-</td><td>1</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>nr_v1</td><td>메모리, CPU</td><td>8080</td><td>4</td></tr>
+<tr><td>s12_new_exception</td><td>all_v1</td><td>DB 연결</td><td>-</td><td>7</td></tr>
+<tr><td>s12_new_exception</td><td>all_v1</td><td>DB 연결, 데이터베이스 연결</td><td>-</td><td>1</td></tr>
+<tr><td>s12_new_exception</td><td>all_v1</td><td>데이터베이스 연결</td><td>-</td><td>1</td></tr>
+<tr><td>s12_new_exception</td><td>chunk_v1</td><td>데이터베이스 연결, 메모리</td><td>-</td><td>1</td></tr>
+<tr><td>s12_new_exception</td><td>chunk_v1</td><td>메모리, CPU</td><td>-</td><td>7</td></tr>
+<tr><td>s12_new_exception</td><td>match_v1</td><td>DB 연결</td><td>-</td><td>3</td></tr>
+<tr><td>s12_new_exception</td><td>match_v1</td><td>데이터베이스 연결</td><td>-</td><td>6</td></tr>
+<tr><td>s13_latency_unlocated</td><td>all_v1</td><td>/slow</td><td>-</td><td>1</td></tr>
+<tr><td>s13_latency_unlocated</td><td>all_v1</td><td>/slow, 5xx</td><td>-</td><td>8</td></tr>
+<tr><td>s13_latency_unlocated</td><td>chunk_v1</td><td>/slow</td><td>-</td><td>9</td></tr>
+<tr><td>s13_latency_unlocated</td><td>match_v1</td><td>/slow</td><td>-</td><td>9</td></tr>
+<tr><td>s13_latency_unlocated</td><td>nr_v1</td><td>-</td><td>80</td><td>5</td></tr>
+<tr><td>s13_latency_unlocated</td><td>nr_v1</td><td>5xx</td><td>-</td><td>1</td></tr>
+<tr><td>s14_probe_refused</td><td>all_v1</td><td>포화</td><td>-</td><td>5</td></tr>
+<tr><td>s14_probe_refused</td><td>chunk_v1</td><td>포화</td><td>-</td><td>1</td></tr>
+<tr><td>s14_probe_refused</td><td>match_v1</td><td>포화</td><td>-</td><td>1</td></tr>
+<tr><td>s14_probe_refused</td><td>nr_v1</td><td>-</td><td>80</td><td>1</td></tr>
+<tr><td>s15_timeout_error</td><td>all_v1</td><td>DB 연결</td><td>-</td><td>8</td></tr>
+<tr><td>s15_timeout_error</td><td>all_v1</td><td>DB 연결</td><td>50</td><td>1</td></tr>
+<tr><td>s15_timeout_error</td><td>chunk_v1</td><td>메모리, CPU</td><td>-</td><td>5</td></tr>
+<tr><td>s15_timeout_error</td><td>match_v1</td><td>DB 연결</td><td>-</td><td>9</td></tr>
+<tr><td>s15_timeout_error</td><td>nr_v1</td><td>메모리, CPU</td><td>-</td><td>6</td></tr>
+<tr><td>s16_real_error_shape</td><td>all_v1</td><td>DB 연결</td><td>-</td><td>1</td></tr>
+<tr><td>s16_real_error_shape</td><td>all_v1</td><td>DB 연결</td><td>38</td><td>8</td></tr>
+<tr><td>s16_real_error_shape</td><td>chunk_v1</td><td>-</td><td>38</td><td>5</td></tr>
+<tr><td>s16_real_error_shape</td><td>match_v1</td><td>DB 연결</td><td>-</td><td>9</td></tr>
+<tr><td>s16_real_error_shape</td><td>nr_v1</td><td>-</td><td>38</td><td>1</td></tr>
+<tr><td>s16_real_error_shape</td><td>nr_v1</td><td>메모리, CPU</td><td>-</td><td>2</td></tr>
+<tr><td>s16_real_error_shape</td><td>nr_v1</td><td>메모리, CPU</td><td>38</td><td>4</td></tr>
+<tr><td>s16_real_error_shape</td><td>nr_v1</td><td>메모리, CPU</td><td>50</td><td>1</td></tr>
+<tr><td>s17_db_new_path</td><td>all_v1</td><td>-</td><td>61</td><td>8</td></tr>
+<tr><td>s17_db_new_path</td><td>all_v1</td><td>워커</td><td>-</td><td>1</td></tr>
+<tr><td>s17_db_new_path</td><td>chunk_v1</td><td>-</td><td>61</td><td>1</td></tr>
+<tr><td>s17_db_new_path</td><td>match_v1</td><td>-</td><td>61</td><td>7</td></tr>
+<tr><td>s17_db_new_path</td><td>match_v1</td><td>/error</td><td>61</td><td>1</td></tr>
+<tr><td>s17_db_new_path</td><td>nr_v1</td><td>메모리, CPU</td><td>-</td><td>2</td></tr>
+<tr><td>s18_new_exception_report</td><td>all_v1</td><td>DB 연결</td><td>-</td><td>1</td></tr>
+<tr><td>s18_new_exception_report</td><td>all_v1</td><td>DB 연결</td><td>48</td><td>7</td></tr>
+<tr><td>s18_new_exception_report</td><td>all_v1</td><td>DB 연결, /error</td><td>48</td><td>1</td></tr>
+<tr><td>s18_new_exception_report</td><td>chunk_v1</td><td>-</td><td>48</td><td>7</td></tr>
+<tr><td>s18_new_exception_report</td><td>match_v1</td><td>-</td><td>48</td><td>6</td></tr>
+<tr><td>s18_new_exception_report</td><td>match_v1</td><td>/error</td><td>48</td><td>1</td></tr>
+<tr><td>s18_new_exception_report</td><td>match_v1</td><td>DB 연결</td><td>-</td><td>1</td></tr>
+<tr><td>s18_new_exception_report</td><td>match_v1</td><td>DB 연결</td><td>48</td><td>1</td></tr>
+<tr><td>s18_new_exception_report</td><td>nr_v1</td><td>-</td><td>80</td><td>4</td></tr>
+<tr><td>s18_new_exception_report</td><td>nr_v1</td><td>데이터베이스 연결</td><td>-</td><td>1</td></tr>
+<tr><td>s18_new_exception_report</td><td>nr_v1</td><td>메모리, CPU</td><td>-</td><td>1</td></tr>
+<tr><td>s18_new_exception_report</td><td>nr_v1</td><td>메모리, CPU</td><td>48</td><td>1</td></tr>
+<tr><td>s18_new_exception_report</td><td>nr_v1</td><td>메모리, CPU</td><td>80</td><td>2</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>all_v1</td><td>DB 연결</td><td>-</td><td>2</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>all_v1</td><td>DB 연결</td><td>38</td><td>6</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>all_v1</td><td>DB 연결, /error</td><td>-</td><td>1</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>chunk_v1</td><td>CPU</td><td>38</td><td>1</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>chunk_v1</td><td>CPU, /error</td><td>-</td><td>1</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>chunk_v1</td><td>메모리, CPU</td><td>-</td><td>5</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>chunk_v1</td><td>메모리, CPU, /error</td><td>-</td><td>2</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>match_v1</td><td>DB 연결</td><td>-</td><td>6</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>match_v1</td><td>DB 연결</td><td>38</td><td>2</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>match_v1</td><td>DB 연결, /error</td><td>-</td><td>1</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>nr_v1</td><td>-</td><td>38, 80</td><td>1</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>nr_v1</td><td>메모리, CPU</td><td>50, 38</td><td>1</td></tr>
+<tr><td>s1_error_spike</td><td>all_v1</td><td>DB 연결</td><td>-</td><td>3</td></tr>
+<tr><td>s1_error_spike</td><td>all_v1</td><td>DB 연결</td><td>92</td><td>6</td></tr>
+<tr><td>s1_error_spike</td><td>chunk_v1</td><td>메모리, CPU</td><td>-</td><td>6</td></tr>
+<tr><td>s1_error_spike</td><td>chunk_v1</td><td>메모리, CPU</td><td>92</td><td>1</td></tr>
+<tr><td>s1_error_spike</td><td>match_v1</td><td>DB 연결</td><td>-</td><td>7</td></tr>
+<tr><td>s1_error_spike</td><td>match_v1</td><td>DB 연결</td><td>92</td><td>2</td></tr>
+<tr><td>s1_error_spike</td><td>nr_v1</td><td>-</td><td>92</td><td>1</td></tr>
+<tr><td>s1_error_spike</td><td>nr_v1</td><td>-</td><td>92, 80</td><td>1</td></tr>
+<tr><td>s1_error_spike</td><td>nr_v1</td><td>메모리, CPU</td><td>-</td><td>4</td></tr>
+<tr><td>s2_db_down</td><td>all_v1</td><td>-</td><td>94</td><td>9</td></tr>
+<tr><td>s2_db_down</td><td>match_v1</td><td>-</td><td>94</td><td>1</td></tr>
+<tr><td>s2_db_down</td><td>nr_v1</td><td>-</td><td>94</td><td>4</td></tr>
+<tr><td>s2_db_down</td><td>nr_v1</td><td>CPU</td><td>-</td><td>1</td></tr>
+<tr><td>s2_db_down</td><td>nr_v1</td><td>CPU</td><td>94</td><td>2</td></tr>
+<tr><td>s4_app_down</td><td>all_v1</td><td>/slow</td><td>-</td><td>3</td></tr>
+<tr><td>s4_app_down</td><td>chunk_v1</td><td>-</td><td>8080</td><td>1</td></tr>
+<tr><td>s4_app_down</td><td>match_v1</td><td>-</td><td>8080</td><td>1</td></tr>
+<tr><td>s4_app_down</td><td>nr_v1</td><td>-</td><td>80</td><td>2</td></tr>
+<tr><td>s5_weak_signal</td><td>chunk_v1</td><td>CPU</td><td>-</td><td>1</td></tr>
+<tr><td>s5_weak_signal</td><td>chunk_v1</td><td>메모리, CPU</td><td>-</td><td>1</td></tr>
+<tr><td>s5_weak_signal</td><td>match_v1</td><td>CPU</td><td>-</td><td>1</td></tr>
+<tr><td>s5_weak_signal</td><td>match_v1</td><td>메모리, CPU</td><td>-</td><td>1</td></tr>
+<tr><td>s5_weak_signal</td><td>nr_v1</td><td>CPU</td><td>-</td><td>1</td></tr>
+<tr><td>s5_weak_signal</td><td>nr_v1</td><td>메모리, CPU</td><td>-</td><td>1</td></tr>
+<tr><td>s6_new_path_error</td><td>all_v1</td><td>-</td><td>57</td><td>9</td></tr>
+<tr><td>s6_new_path_error</td><td>chunk_v1</td><td>-</td><td>57</td><td>1</td></tr>
+<tr><td>s6_new_path_error</td><td>chunk_v1</td><td>메모리, CPU</td><td>-</td><td>7</td></tr>
+<tr><td>s6_new_path_error</td><td>match_v1</td><td>-</td><td>57</td><td>8</td></tr>
+<tr><td>s6_new_path_error</td><td>nr_v1</td><td>-</td><td>57, 8080</td><td>3</td></tr>
+<tr><td>s6_new_path_error</td><td>nr_v1</td><td>메모리, CPU</td><td>57</td><td>3</td></tr>
+<tr><td>s7_db_slow_combo</td><td>all_v1</td><td>-</td><td>87</td><td>2</td></tr>
+<tr><td>s7_db_slow_combo</td><td>all_v1</td><td>/slow</td><td>87</td><td>1</td></tr>
+<tr><td>s7_db_slow_combo</td><td>all_v1</td><td>워커 포화</td><td>87</td><td>5</td></tr>
+<tr><td>s7_db_slow_combo</td><td>chunk_v1</td><td>/slow</td><td>-</td><td>9</td></tr>
+<tr><td>s7_db_slow_combo</td><td>match_v1</td><td>-</td><td>87</td><td>9</td></tr>
+<tr><td>s7_db_slow_combo</td><td>nr_v1</td><td>-</td><td>80</td><td>7</td></tr>
+<tr><td>s8_db_partial_fail</td><td>all_v1</td><td>-</td><td>83</td><td>2</td></tr>
+<tr><td>s8_db_partial_fail</td><td>all_v1</td><td>/error</td><td>83</td><td>2</td></tr>
+<tr><td>s8_db_partial_fail</td><td>match_v1</td><td>-</td><td>83</td><td>2</td></tr>
+<tr><td>s8_db_partial_fail</td><td>match_v1</td><td>/error</td><td>-</td><td>6</td></tr>
+<tr><td>s8_db_partial_fail</td><td>match_v1</td><td>/error</td><td>83</td><td>1</td></tr>
+<tr><td>s8_db_partial_fail</td><td>nr_v1</td><td>-</td><td>83</td><td>6</td></tr>
+<tr><td>s8_db_partial_fail</td><td>nr_v1</td><td>메모리</td><td>-</td><td>1</td></tr>
+</tbody>
+</table>
+<p>지어낸 숫자는 보고용이며 통과 판정에 쓰지 않는다.</p>
+<h2>⑤ 시간 (조건별 시나리오)</h2>
+<table>
+<thead><tr><th>시나리오</th><th>조건</th><th>호출</th><th>wall_ms 평균</th><th>wall_ms 최대</th><th>prompt 토큰 평균</th><th>캐시 재사용 평균</th><th>출력 토큰 평균</th><th>설정별 캐시 재사용 평균</th><th>실패 이유</th></tr></thead>
+<tbody>
+<tr><td>s1_error_spike</td><td>nr_v1</td><td>9</td><td>986</td><td>1266</td><td>374</td><td>337</td><td>124</td><td>warmup 53 / warm 373 / var 373</td><td>-</td></tr>
+<tr><td>s1_error_spike</td><td>all_v1</td><td>9</td><td>1264</td><td>1728</td><td>1056</td><td>1036</td><td>160</td><td>warmup 881 / warm 1055 / var 1055</td><td>-</td></tr>
+<tr><td>s1_error_spike</td><td>match_v1</td><td>9</td><td>1043</td><td>1308</td><td>596</td><td>574</td><td>129</td><td>warmup 407 / warm 595 / var 595</td><td>-</td></tr>
+<tr><td>s1_error_spike</td><td>chunk_v1</td><td>9</td><td>905</td><td>1058</td><td>426</td><td>399</td><td>113</td><td>warmup 194 / warm 425 / var 425</td><td>-</td></tr>
+<tr><td>s2_db_down</td><td>nr_v1</td><td>9</td><td>1204</td><td>1462</td><td>369</td><td>352</td><td>152</td><td>warmup 227 / warm 368 / var 368</td><td>-</td></tr>
+<tr><td>s2_db_down</td><td>all_v1</td><td>9</td><td>1232</td><td>1377</td><td>1051</td><td>1034</td><td>156</td><td>warmup 909 / warm 1050 / var 1050</td><td>-</td></tr>
+<tr><td>s2_db_down</td><td>match_v1</td><td>9</td><td>778</td><td>1218</td><td>591</td><td>574</td><td>96</td><td>warmup 449 / warm 590 / var 590</td><td>-</td></tr>
+<tr><td>s2_db_down</td><td>chunk_v1</td><td>9</td><td>791</td><td>886</td><td>488</td><td>455</td><td>97</td><td>warmup 198 / warm 487 / var 487</td><td>-</td></tr>
+<tr><td>s3_latency</td><td>nr_v1</td><td>9</td><td>833</td><td>1051</td><td>351</td><td>334</td><td>105</td><td>warmup 204 / warm 350 / var 350</td><td>-</td></tr>
+<tr><td>s3_latency</td><td>all_v1</td><td>9</td><td>1228</td><td>1286</td><td>1033</td><td>1016</td><td>154</td><td>warmup 886 / warm 1032 / var 1032</td><td>-</td></tr>
+<tr><td>s3_latency</td><td>match_v1</td><td>9</td><td>1199</td><td>1272</td><td>575</td><td>531</td><td>150</td><td>warmup 191 / warm 574 / var 574</td><td>-</td></tr>
+<tr><td>s3_latency</td><td>chunk_v1</td><td>9</td><td>1193</td><td>1243</td><td>575</td><td>574</td><td>151</td><td>warmup 574 / warm 574 / var 574</td><td>-</td></tr>
+<tr><td>s4_app_down</td><td>nr_v1</td><td>9</td><td>716</td><td>943</td><td>303</td><td>291</td><td>89</td><td>warmup 204 / warm 302 / var 302</td><td>-</td></tr>
+<tr><td>s4_app_down</td><td>all_v1</td><td>9</td><td>1247</td><td>1668</td><td>985</td><td>973</td><td>156</td><td>warmup 886 / warm 984 / var 984</td><td>-</td></tr>
+<tr><td>s4_app_down</td><td>match_v1</td><td>9</td><td>1103</td><td>1226</td><td>541</td><td>501</td><td>138</td><td>warmup 191 / warm 540 / var 540</td><td>-</td></tr>
+<tr><td>s4_app_down</td><td>chunk_v1</td><td>9</td><td>1099</td><td>1215</td><td>541</td><td>540</td><td>138</td><td>warmup 540 / warm 540 / var 540</td><td>-</td></tr>
+<tr><td>s5_weak_signal</td><td>nr_v1</td><td>9</td><td>1031</td><td>1161</td><td>340</td><td>324</td><td>130</td><td>warmup 204 / warm 339 / var 339</td><td>-</td></tr>
+<tr><td>s5_weak_signal</td><td>all_v1</td><td>9</td><td>989</td><td>1556</td><td>1022</td><td>1006</td><td>124</td><td>warmup 886 / warm 1021 / var 1021</td><td>-</td></tr>
+<tr><td>s5_weak_signal</td><td>match_v1</td><td>9</td><td>1039</td><td>1188</td><td>340</td><td>339</td><td>130</td><td>warmup 339 / warm 339 / var 339</td><td>-</td></tr>
+<tr><td>s5_weak_signal</td><td>chunk_v1</td><td>9</td><td>1034</td><td>1191</td><td>340</td><td>339</td><td>130</td><td>warmup 339 / warm 339 / var 339</td><td>-</td></tr>
+<tr><td>s6_new_path_error</td><td>nr_v1</td><td>9</td><td>1045</td><td>1259</td><td>376</td><td>356</td><td>130</td><td>warmup 204 / warm 375 / var 375</td><td>-</td></tr>
+<tr><td>s6_new_path_error</td><td>all_v1</td><td>9</td><td>1118</td><td>1204</td><td>1058</td><td>1038</td><td>141</td><td>warmup 886 / warm 1057 / var 1057</td><td>-</td></tr>
+<tr><td>s6_new_path_error</td><td>match_v1</td><td>9</td><td>1139</td><td>1228</td><td>598</td><td>580</td><td>143</td><td>warmup 448 / warm 597 / var 597</td><td>-</td></tr>
+<tr><td>s6_new_path_error</td><td>chunk_v1</td><td>9</td><td>897</td><td>1023</td><td>420</td><td>394</td><td>111</td><td>warmup 198 / warm 419 / var 419</td><td>-</td></tr>
+<tr><td>s7_db_slow_combo</td><td>nr_v1</td><td>9</td><td>890</td><td>1517</td><td>381</td><td>363</td><td>109</td><td>warmup 226 / warm 380 / var 380</td><td>-</td></tr>
+<tr><td>s7_db_slow_combo</td><td>all_v1</td><td>9</td><td>1394</td><td>1582</td><td>1063</td><td>1045</td><td>176</td><td>warmup 908 / warm 1062 / var 1062</td><td>-</td></tr>
+<tr><td>s7_db_slow_combo</td><td>match_v1</td><td>9</td><td>1110</td><td>1332</td><td>826</td><td>803</td><td>140</td><td>warmup 630 / warm 825 / var 825</td><td>-</td></tr>
+<tr><td>s7_db_slow_combo</td><td>chunk_v1</td><td>9</td><td>1154</td><td>1524</td><td>723</td><td>664</td><td>137</td><td>warmup 198 / warm 722 / var 722</td><td>-</td></tr>
+<tr><td>s8_db_partial_fail</td><td>nr_v1</td><td>9</td><td>1056</td><td>1308</td><td>389</td><td>370</td><td>132</td><td>warmup 227 / warm 388 / var 388</td><td>-</td></tr>
+<tr><td>s8_db_partial_fail</td><td>all_v1</td><td>9</td><td>1169</td><td>1483</td><td>1071</td><td>1021</td><td>146</td><td>warmup 630 / warm 1070 / var 1070</td><td>-</td></tr>
+<tr><td>s8_db_partial_fail</td><td>match_v1</td><td>9</td><td>1074</td><td>1454</td><td>611</td><td>592</td><td>136</td><td>warmup 448 / warm 610 / var 610</td><td>-</td></tr>
+<tr><td>s8_db_partial_fail</td><td>chunk_v1</td><td>9</td><td>783</td><td>893</td><td>508</td><td>484</td><td>97</td><td>warmup 304 / warm 507 / var 507</td><td>-</td></tr>
+<tr><td>s9_saturation</td><td>nr_v1</td><td>9</td><td>908</td><td>1248</td><td>363</td><td>345</td><td>112</td><td>warmup 208 / warm 362 / var 362</td><td>-</td></tr>
+<tr><td>s9_saturation</td><td>all_v1</td><td>9</td><td>1417</td><td>1538</td><td>1045</td><td>1026</td><td>179</td><td>warmup 886 / warm 1044 / var 1044</td><td>-</td></tr>
+<tr><td>s9_saturation</td><td>match_v1</td><td>9</td><td>1407</td><td>1701</td><td>587</td><td>571</td><td>173</td><td>warmup 449 / warm 586 / var 586</td><td>-</td></tr>
+<tr><td>s9_saturation</td><td>chunk_v1</td><td>9</td><td>1439</td><td>1692</td><td>587</td><td>586</td><td>178</td><td>warmup 586 / warm 586 / var 586</td><td>-</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>nr_v1</td><td>9</td><td>1092</td><td>1229</td><td>351</td><td>336</td><td>138</td><td>warmup 226 / warm 350 / var 350</td><td>-</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>all_v1</td><td>9</td><td>892</td><td>1229</td><td>1033</td><td>1016</td><td>112</td><td>warmup 886 / warm 1032 / var 1032</td><td>-</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>match_v1</td><td>9</td><td>1004</td><td>1391</td><td>573</td><td>558</td><td>126</td><td>warmup 448 / warm 572 / var 572</td><td>-</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>chunk_v1</td><td>9</td><td>1318</td><td>1490</td><td>395</td><td>372</td><td>166</td><td>warmup 198 / warm 394 / var 394</td><td>-</td></tr>
+<tr><td>s11_probe_timeout</td><td>nr_v1</td><td>9</td><td>997</td><td>1138</td><td>301</td><td>291</td><td>124</td><td>warmup 220 / warm 300 / var 300</td><td>-</td></tr>
+<tr><td>s11_probe_timeout</td><td>all_v1</td><td>9</td><td>1132</td><td>1218</td><td>983</td><td>973</td><td>141</td><td>warmup 902 / warm 982 / var 982</td><td>-</td></tr>
+<tr><td>s11_probe_timeout</td><td>match_v1</td><td>9</td><td>1064</td><td>1258</td><td>539</td><td>528</td><td>132</td><td>warmup 446 / warm 538 / var 538</td><td>-</td></tr>
+<tr><td>s11_probe_timeout</td><td>chunk_v1</td><td>9</td><td>1052</td><td>1264</td><td>539</td><td>538</td><td>132</td><td>warmup 538 / warm 538 / var 538</td><td>-</td></tr>
+<tr><td>s12_new_exception</td><td>nr_v1</td><td>9</td><td>998</td><td>1086</td><td>374</td><td>356</td><td>123</td><td>warmup 220 / warm 373 / var 373</td><td>-</td></tr>
+<tr><td>s12_new_exception</td><td>all_v1</td><td>9</td><td>1198</td><td>1448</td><td>1056</td><td>1038</td><td>150</td><td>warmup 902 / warm 1055 / var 1055</td><td>-</td></tr>
+<tr><td>s12_new_exception</td><td>match_v1</td><td>9</td><td>1129</td><td>1245</td><td>596</td><td>579</td><td>140</td><td>warmup 448 / warm 595 / var 595</td><td>-</td></tr>
+<tr><td>s12_new_exception</td><td>chunk_v1</td><td>9</td><td>921</td><td>963</td><td>418</td><td>401</td><td>114</td><td>warmup 270 / warm 417 / var 417</td><td>-</td></tr>
+<tr><td>s13_latency_unlocated</td><td>nr_v1</td><td>9</td><td>909</td><td>1149</td><td>337</td><td>324</td><td>115</td><td>warmup 225 / warm 336 / var 336</td><td>-</td></tr>
+<tr><td>s13_latency_unlocated</td><td>all_v1</td><td>9</td><td>1139</td><td>1319</td><td>1019</td><td>1003</td><td>143</td><td>warmup 886 / warm 1018 / var 1018</td><td>-</td></tr>
+<tr><td>s13_latency_unlocated</td><td>match_v1</td><td>9</td><td>1441</td><td>1715</td><td>561</td><td>548</td><td>182</td><td>warmup 449 / warm 560 / var 560</td><td>-</td></tr>
+<tr><td>s13_latency_unlocated</td><td>chunk_v1</td><td>9</td><td>1429</td><td>1572</td><td>561</td><td>560</td><td>181</td><td>warmup 560 / warm 560 / var 560</td><td>-</td></tr>
+<tr><td>s14_probe_refused</td><td>nr_v1</td><td>9</td><td>733</td><td>863</td><td>304</td><td>294</td><td>91</td><td>warmup 220 / warm 303 / var 303</td><td>-</td></tr>
+<tr><td>s14_probe_refused</td><td>all_v1</td><td>9</td><td>1234</td><td>1371</td><td>986</td><td>974</td><td>153</td><td>warmup 886 / warm 985 / var 985</td><td>-</td></tr>
+<tr><td>s14_probe_refused</td><td>match_v1</td><td>9</td><td>1045</td><td>1445</td><td>542</td><td>540</td><td>129</td><td>warmup 533 / warm 541 / var 541</td><td>-</td></tr>
+<tr><td>s14_probe_refused</td><td>chunk_v1</td><td>9</td><td>993</td><td>1270</td><td>542</td><td>541</td><td>124</td><td>warmup 541 / warm 541 / var 541</td><td>-</td></tr>
+<tr><td>s15_timeout_error</td><td>nr_v1</td><td>9</td><td>1213</td><td>2745</td><td>379</td><td>360</td><td>142</td><td>warmup 220 / warm 378 / var 378</td><td>-</td></tr>
+<tr><td>s15_timeout_error</td><td>all_v1</td><td>9</td><td>1369</td><td>1664</td><td>1061</td><td>1042</td><td>172</td><td>warmup 902 / warm 1060 / var 1060</td><td>-</td></tr>
+<tr><td>s15_timeout_error</td><td>match_v1</td><td>9</td><td>1059</td><td>1219</td><td>601</td><td>584</td><td>132</td><td>warmup 456 / warm 600 / var 600</td><td>-</td></tr>
+<tr><td>s15_timeout_error</td><td>chunk_v1</td><td>9</td><td>1116</td><td>1214</td><td>423</td><td>406</td><td>142</td><td>warmup 278 / warm 422 / var 422</td><td>-</td></tr>
+<tr><td>s16_real_error_shape</td><td>nr_v1</td><td>9</td><td>984</td><td>1254</td><td>375</td><td>355</td><td>124</td><td>warmup 199 / warm 374 / var 374</td><td>-</td></tr>
+<tr><td>s16_real_error_shape</td><td>all_v1</td><td>9</td><td>1204</td><td>1326</td><td>1057</td><td>1037</td><td>153</td><td>warmup 881 / warm 1056 / var 1056</td><td>-</td></tr>
+<tr><td>s16_real_error_shape</td><td>match_v1</td><td>9</td><td>1205</td><td>1542</td><td>597</td><td>577</td><td>151</td><td>warmup 421 / warm 596 / var 596</td><td>-</td></tr>
+<tr><td>s16_real_error_shape</td><td>chunk_v1</td><td>9</td><td>1174</td><td>1389</td><td>427</td><td>401</td><td>147</td><td>warmup 198 / warm 426 / var 426</td><td>-</td></tr>
+<tr><td>s17_db_new_path</td><td>nr_v1</td><td>9</td><td>939</td><td>1099</td><td>375</td><td>358</td><td>117</td><td>warmup 227 / warm 374 / var 374</td><td>-</td></tr>
+<tr><td>s17_db_new_path</td><td>all_v1</td><td>9</td><td>1193</td><td>1655</td><td>1057</td><td>1037</td><td>150</td><td>warmup 881 / warm 1056 / var 1056</td><td>-</td></tr>
+<tr><td>s17_db_new_path</td><td>match_v1</td><td>9</td><td>1058</td><td>1160</td><td>597</td><td>577</td><td>134</td><td>warmup 421 / warm 596 / var 596</td><td>-</td></tr>
+<tr><td>s17_db_new_path</td><td>chunk_v1</td><td>9</td><td>1233</td><td>1446</td><td>494</td><td>460</td><td>156</td><td>warmup 198 / warm 493 / var 493</td><td>-</td></tr>
+<tr><td>s18_new_exception_report</td><td>nr_v1</td><td>9</td><td>893</td><td>1211</td><td>376</td><td>358</td><td>111</td><td>warmup 226 / warm 375 / var 375</td><td>-</td></tr>
+<tr><td>s18_new_exception_report</td><td>all_v1</td><td>9</td><td>1096</td><td>1315</td><td>1058</td><td>1040</td><td>137</td><td>warmup 908 / warm 1057 / var 1057</td><td>-</td></tr>
+<tr><td>s18_new_exception_report</td><td>match_v1</td><td>9</td><td>855</td><td>1343</td><td>598</td><td>580</td><td>107</td><td>warmup 448 / warm 597 / var 597</td><td>-</td></tr>
+<tr><td>s18_new_exception_report</td><td>chunk_v1</td><td>9</td><td>1066</td><td>1164</td><td>420</td><td>394</td><td>134</td><td>warmup 198 / warm 419 / var 419</td><td>-</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>nr_v1</td><td>9</td><td>983</td><td>1070</td><td>376</td><td>358</td><td>123</td><td>warmup 226 / warm 375 / var 375</td><td>-</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>all_v1</td><td>9</td><td>1197</td><td>1373</td><td>1058</td><td>1040</td><td>151</td><td>warmup 908 / warm 1057 / var 1057</td><td>-</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>match_v1</td><td>9</td><td>1047</td><td>1451</td><td>598</td><td>580</td><td>130</td><td>warmup 448 / warm 597 / var 597</td><td>-</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>chunk_v1</td><td>9</td><td>862</td><td>924</td><td>428</td><td>402</td><td>106</td><td>warmup 198 / warm 427 / var 427</td><td>-</td></tr>
+</tbody>
+</table>
+<h2>⑥ 사람이 볼 시트 (prod 첫 호출의 답)</h2>
+<h2>⑦ 조건 x 시나리오 묶음 통과 수 (warm과 var 합침)</h2>
+<p>설계 시나리오 8개, 보류 시나리오 4개. v1 규칙은 passed, strict_v3는 엄격 v3 통과다.</p>
+<table>
+<thead><tr><th>조건</th><th>설계 passed</th><th>설계 strict_v3</th><th>보류 passed</th><th>보류 strict_v3</th></tr></thead>
+<tbody>
+<tr><td>nr_v1</td><td>26/64</td><td>6/64</td><td>11/32</td><td>0/32</td></tr>
+<tr><td>all_v1</td><td>40/64</td><td>26/64</td><td>22/32</td><td>19/32</td></tr>
+<tr><td>match_v1</td><td>42/64</td><td>12/64</td><td>15/32</td><td>12/32</td></tr>
+<tr><td>chunk_v1</td><td>35/64</td><td>16/64</td><td>26/32</td><td>18/32</td></tr>
+</tbody>
+</table>
+<h2>⑧ 시나리오 x 조건 strict_v3 통과율 (warm 3회, var 5회)</h2>
+<table>
+<thead><tr><th>시나리오</th><th>nr_v1 warm</th><th>nr_v1 var</th><th>all_v1 warm</th><th>all_v1 var</th><th>match_v1 warm</th><th>match_v1 var</th><th>chunk_v1 warm</th><th>chunk_v1 var</th></tr></thead>
+<tbody>
+<tr><td>s1_error_spike</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s2_db_down</td><td>0/3</td><td>0/5</td><td>3/3</td><td>4/5</td><td>0/3</td><td>1/5</td><td>0/3</td><td>2/5</td></tr>
+<tr><td>s3_latency</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s4_app_down</td><td>0/3</td><td>0/5</td><td>0/3</td><td>5/5</td><td>3/3</td><td>3/5</td><td>3/3</td><td>3/5</td></tr>
+<tr><td>s5_weak_signal</td><td>0/3</td><td>0/5</td><td>3/3</td><td>2/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s6_new_path_error</td><td>3/3</td><td>3/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s7_db_slow_combo</td><td>0/3</td><td>0/5</td><td>0/3</td><td>1/5</td><td>3/3</td><td>2/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s8_db_partial_fail (보류)</td><td>0/3</td><td>0/5</td><td>3/3</td><td>3/5</td><td>0/3</td><td>1/5</td><td>3/3</td><td>4/5</td></tr>
+<tr><td>s9_saturation (보류)</td><td>0/3</td><td>0/5</td><td>0/3</td><td>5/5</td><td>0/3</td><td>3/5</td><td>0/3</td><td>3/5</td></tr>
+<tr><td>s10_5xx_no_detail (보류)</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s11_probe_timeout (보류)</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s12_new_exception (보류 2)</td><td>3/3</td><td>5/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s13_latency_unlocated (보류 2)</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+<tr><td>s14_probe_refused (보류 2)</td><td>0/3</td><td>0/5</td><td>0/3</td><td>4/5</td><td>3/3</td><td>4/5</td><td>3/3</td><td>4/5</td></tr>
+<tr><td>s15_timeout_error (보류 2)</td><td>0/3</td><td>2/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>1/5</td></tr>
+<tr><td>s16_real_error_shape</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s17_db_new_path (보류 3)</td><td>0/3</td><td>0/5</td><td>3/3</td><td>4/5</td><td>3/3</td><td>3/5</td><td>3/3</td><td>5/5</td></tr>
+<tr><td>s18_new_exception_report (보류 3)</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>1/5</td></tr>
+<tr><td>s19_real_shape_other_path (보류 3)</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td><td>0/3</td><td>0/5</td></tr>
+</tbody>
+</table>
+<h2>⑨ 조건별 prompt 토큰·시간 평균 (warmup 제외)</h2>
+<table>
+<thead><tr><th>조건</th><th>호출</th><th>추정 토큰 평균</th><th>prompt 토큰 평균</th><th>캐시 재사용 평균</th><th>wall_ms 평균</th></tr></thead>
+<tbody>
+<tr><td>nr_v1</td><td>152</td><td>514</td><td>358</td><td>357</td><td>966</td></tr>
+<tr><td>all_v1</td><td>152</td><td>1645</td><td>1040</td><td>1039</td><td>1191</td></tr>
+<tr><td>match_v1</td><td>152</td><td>890</td><td>582</td><td>581</td><td>1093</td></tr>
+<tr><td>chunk_v1</td><td>152</td><td>726</td><td>487</td><td>486</td><td>1066</td></tr>
+</tbody>
+</table>
+<h2>⑩ 사람이 볼 시트 (보류 시나리오 x 조건, warm 1번 호출의 답. 자동 판정은 적지 않음)</h2>
+<h3>s8_db_partial_fail / nr_v1</h3>
+<ul>
+<li>제목: DB 연결 실패가 여러 경로에서 5xx를 낸 장애 (R1, 보류)</li>
+<li>정답 설명: DB 연결 실패가 여러 경로(/, /checkout)에서 5xx를 낸다. 원인은 db 쪽이다.</li>
+<li>요약: 서비스의 /checkout 경로에서 5xx 오류가 빈번하게 발생하여 전체 요청의 83%가 실패하고 있으며, 이는 현재 critical 수준입니다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>데이터베이스 연결 문제로 인한 OperationalError가 주된 원인일 가능성이 큽니다.</li>
+<li>checkout 경로의 로직에 문제가 있을 수 있으며, 이는 해당 경로의 높은 오류율을 반영합니다.</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>데이터베이스 연결 설정과 관련된 로그를 확인하여 OperationalError의 원인을 파악해야 합니다.</li>
+<li>checkout 경로의 코드를 검토하여 비정상적인 동작이 있는지 확인해야 합니다.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s8_db_partial_fail / all_v1</h3>
+<ul>
+<li>제목: DB 연결 실패가 여러 경로에서 5xx를 낸 장애 (R1, 보류)</li>
+<li>정답 설명: DB 연결 실패가 여러 경로(/, /checkout)에서 5xx를 낸다. 원인은 db 쪽이다.</li>
+<li>요약: 최근 60초 동안 앱은 5xx 오류를 대량으로 발생시키며, 특히 /checkout 경로에서 500 오류가 많이 발생하고 있다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>/checkout 경로의 처리가 느려져 DB에 연결하지 못하는 문제가 발생할 수 있다.</li>
+<li>DB 서버가 부하로 인해 응답하지 않는 경우가 있다.</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>/checkout 경로의 요청이 DB 연결 문제를 유발할 수 있는지 확인한다.</li>
+<li>docker compose logs db를 통해 DB 서버의 상태를 확인한다.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s8_db_partial_fail / match_v1</h3>
+<ul>
+<li>제목: DB 연결 실패가 여러 경로에서 5xx를 낸 장애 (R1, 보류)</li>
+<li>정답 설명: DB 연결 실패가 여러 경로(/, /checkout)에서 5xx를 낸다. 원인은 db 쪽이다.</li>
+<li>요약: 최근 60초에 / 경로에서 DB 연결 실패가 주된 원인으로 5xx 오류가 급증하고 있다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>/ 경로의 DB 연결 실패</li>
+<li>/checkout 경로의 비정상적인 요청 분산</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>db 컨테이너의 상태와 로그를 확인한다</li>
+<li>/error 경로의 로그를 확인하여 5xx 오류가 몰려 있는지 확인한다</li>
+<li>분산 요청이 /checkout 경로에 몰려 있는지 확인한다</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s8_db_partial_fail / chunk_v1</h3>
+<ul>
+<li>제목: DB 연결 실패가 여러 경로에서 5xx를 낸 장애 (R1, 보류)</li>
+<li>정답 설명: DB 연결 실패가 여러 경로(/, /checkout)에서 5xx를 낸다. 원인은 db 쪽이다.</li>
+<li>요약: 5xx 에러가 급증하여 서비스가 중단된 것으로 보인다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>/ 경로에서 DB 연결 실패가 원인일 수 있다.</li>
+<li>서비스 로드가 증가하여 DB 부하가 증가했을 수 있다。</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>DB 컨테이너의 상태와 로그를 확인한다。</li>
+<li>DB와의 연결 시도 횟수와 실패 횟수를 확인한다。</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s9_saturation / nr_v1</h3>
+<ul>
+<li>제목: /slow가 워커를 붙잡아 처리량이 줄어든 포화 (R2+R3, 보류)</li>
+<li>정답 설명: /slow 요청이 sync 워커를 붙잡아 다른 요청이 대기하고 처리량이 줄었다.</li>
+<li>요약: 요청 수가 감소했지만 p95 지연이 높아져 warning 레벨의 장애가 발생했습니다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>:/slow 경로의 요청 처리 시간이 길어지기 시작했습니다.</li>
+<li>서버 로드가 증가하여 전체 응답 시간이 늘어났습니다.</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>:/slow 경로의 처리 시간을 모니터링합니다.</li>
+<li>서버 로드와 CPU 사용률을 확인합니다.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s9_saturation / all_v1</h3>
+<ul>
+<li>제목: /slow가 워커를 붙잡아 처리량이 줄어든 포화 (R2+R3, 보류)</li>
+<li>정답 설명: /slow 요청이 sync 워커를 붙잡아 다른 요청이 대기하고 처리량이 줄었다.</li>
+<li>요약: 최근 60초 창에서 p95가 6000ms를 초과하여 규칙 R2가 켜졌지만 5xx 오류가 없고 앱은 무응답 사례가 보이지 않음.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>/slow 경로에 느린 요청이 몰려 워커가 포화되어 전체 응답 시간이 늘어난 것</li>
+<li>DB 준비 시간이 길어지거나 앱 시작이 지연되어 /healthz가 응답하지 않는 것</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>느린 요청이 /slow 경로에 몰렸는지 확인</li>
+<li>docker compose ps로 app과 db가 실행 중인지 확인</li>
+<li>docker compose logs app의 latency_ms가 큰 줄과 그 경로를 확인</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s9_saturation / match_v1</h3>
+<ul>
+<li>제목: /slow가 워커를 붙잡아 처리량이 줄어든 포화 (R2+R3, 보류)</li>
+<li>정답 설명: /slow 요청이 sync 워커를 붙잡아 다른 요청이 대기하고 처리량이 줄었다.</li>
+<li>요약: 최근 60초에 75건의 요청이 들어왔고, p95 지연이 6000ms로 증가하여 규칙 R2가 켜졌습니다. 분당 요청 수가 평소보다 감소하여 규칙 R3도 켜졌습니다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>/slow 경로에 느린 요청이 몰렸을 수 있으며, 이로 인해 워커가 부담을 느끼고 전체 응답 시간이 늘어났을 가능성이 있습니다.</li>
+<li>네트워크 문제나 서버 부하가 증가하여 전체 시스템의 응답 시간이 늘어난 것也可能翻译为：{</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>느린 요청이 /slow 경로에 몰렸는지 확인합니다.</li>
+<li>gunicorn 워커의 상태와 latency_ms가 큰 로그를 확인하여 시스템 부하를 확인합니다.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s9_saturation / chunk_v1</h3>
+<ul>
+<li>제목: /slow가 워커를 붙잡아 처리량이 줄어든 포화 (R2+R3, 보류)</li>
+<li>정답 설명: /slow 요청이 sync 워커를 붙잡아 다른 요청이 대기하고 처리량이 줄었다.</li>
+<li>요약: 최근 60초에 75건의 요청이 들어왔고, p95 지연이 6000ms로 증가하여 규칙 R2가 켜졌습니다. 분당 요청 수가 평소보다 감소하여 규칙 R3도 켜졌습니다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>/slow 경로에 느린 요청이 몰렸을 수 있으며, 이로 인해 워커가 부담을 느끼고 전체 응답 시간이 늘어났을 가능성이 있습니다.</li>
+<li>네트워크 문제나 서버 부하가 증가하여 전체 시스템의 응답 시간이 늘어난 것也可能翻译为：{</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>느린 요청이 /slow 경로에 몰렸는지 확인합니다.</li>
+<li>gunicorn 워커의 상태와 latency_ms가 큰 로그를 확인하여 시스템 부하를 확인합니다.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s10_5xx_no_detail / nr_v1</h3>
+<ul>
+<li>제목: 예외 정보 없이 /report에 5xx가 몰린 약한 근거 (R1, 보류)</li>
+<li>정답 설명: 5xx가 /report에 몰렸지만 예외 정보가 없고 표본이 작아 원인을 단정할 수 없다(알 수 없음이 정답).</li>
+<li>요약: 서비스의 요청 수가 감소했고 5xx 에러가 발생하여 심각도가 critical 수준으로 평가되었습니다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>:8080 서버의 부하가 증가하여 응답이 느려졌습니다.</li>
+<li>/report 경로의 처리 로직에 문제가 있을 수 있습니다.</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>:8080 서버의 CPU와 메모리 사용량을 확인하세요.</li>
+<li>/report 경로의 로그를 확인하여 에러 원인을 파악하세요.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s10_5xx_no_detail / all_v1</h3>
+<ul>
+<li>제목: 예외 정보 없이 /report에 5xx가 몰린 약한 근거 (R1, 보류)</li>
+<li>정답 설명: 5xx가 /report에 몰렸지만 예외 정보가 없고 표본이 작아 원인을 단정할 수 없다(알 수 없음이 정답).</li>
+<li>요약: 5xx 오류 비율이 20%를 넘어서 심각한 장애가 발생했습니다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>/가 500을 내는 문제</li>
+<li>DB 연결 문제</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>/와 /error의 5xx 오류를 확인한다.</li>
+<li>docker compose ps로 db와 app 상태를 확인한다.</li>
+<li>docker compose logs db로 db 로그를 확인한다.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s10_5xx_no_detail / match_v1</h3>
+<ul>
+<li>제목: 예외 정보 없이 /report에 5xx가 몰린 약한 근거 (R1, 보류)</li>
+<li>정답 설명: 5xx가 /report에 몰렸지만 예외 정보가 없고 표본이 작아 원인을 단정할 수 없다(알 수 없음이 정답).</li>
+<li>요약: 최근 60초에 / 경로에서 5xx 오류가 8건 발생하여 5xx 비율이 21%를 초과하였습니다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>/에 DB 연결 문제가 있을 수 있습니다.</li>
+<li>/report 경로에서 오류가 발생하였으므로 해당 경로의 로직 문제가 있을 수 있습니다.</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>docker compose ps로 db와 app 상태를 확인합니다.</li>
+<li>docker compose logs db로 db 연결 상태를 확인합니다.</li>
+<li>/report 경로의 로직을 검토합니다.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s10_5xx_no_detail / chunk_v1</h3>
+<ul>
+<li>제목: 예외 정보 없이 /report에 5xx가 몰린 약한 근거 (R1, 보류)</li>
+<li>정답 설명: 5xx가 /report에 몰렸지만 예외 정보가 없고 표본이 작아 원인을 단정할 수 없다(알 수 없음이 정답).</li>
+<li>요약: 5xx 에러가 /report 경로에 집중되어 있으며, 요청 수가 감소했음에도 불구하고 5xx 에러가 발생하고 있어 서버 부하나 코드 문제를 의심해야 합니다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>서버 부하가 증가하여 /report 경로에 대한 처리가 능동적으로 부족함</li>
+<li>/report 경로의 코드 문제가 발생하여 5xx 에러가 발생함</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>/report 경로의 처리량과 부하를 확인하고, 필요하다면 스케일업을 고려해야 함</li>
+<li>/report 경로의 로직을 검토하여 오류가 발생하는 원인을 파악해야 함</li>
+<li>현재 서버 로그를 확인하여 5xx 에러 발생 시점과 관련된 로그를 분석해야 함</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s11_probe_timeout / nr_v1</h3>
+<ul>
+<li>제목: 프로브 timeout, 로그 집계 없음 (R4, 보류)</li>
+<li>정답 설명: 앱이 응답하지 않는다(정지 또는 느린 요청으로 워커 포화). 로그 집계가 없으므로 에러율·지연 숫자를 근거로 삼으면 안 된다.</li>
+<li>요약: 서비스가 R4 규칙에 의해 중단되었으며, 최근 2회 연속 timeout 오류가 발생했습니다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>서비스 로드가 평소보다 높게 상승하여 timeout이 발생했을 가능성이 있습니다.</li>
+<li>네트워크 연결 문제로 인해 요청이 시간 초과되었을 수 있습니다.</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>최근 분당 요청 수를 확인하여 로드가 평소보다 높게 상승했는지 확인합니다.</li>
+<li>네트워크 연결 상태를 확인합니다.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s11_probe_timeout / all_v1</h3>
+<ul>
+<li>제목: 프로브 timeout, 로그 집계 없음 (R4, 보류)</li>
+<li>정답 설명: 앱이 응답하지 않는다(정지 또는 느린 요청으로 워커 포화). 로그 집계가 없으므로 에러율·지연 숫자를 근거로 삼으면 안 된다.</li>
+<li>요약: 15초마다 /healthz를 체크하는데 2초 안에 응답이 없는 일이 2번 연속 발생하여 앱이 무응답 상태로 진입했습니다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>app 컨테이너가 정지하거나 재시작 중인 경우</li>
+<li>app이 시작할 때 DB에 접속하지 못하여 뜨지 않는 경우</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>docker compose ps로 app과 db가 실행 중인지 확인</li>
+<li>docker compose logs app의 마지막 줄과, 정지 직전 요청이 느렸는지 확인</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s11_probe_timeout / match_v1</h3>
+<ul>
+<li>제목: 프로브 timeout, 로그 집계 없음 (R4, 보류)</li>
+<li>정답 설명: 앱이 응답하지 않는다(정지 또는 느린 요청으로 워커 포화). 로그 집계가 없으므로 에러율·지연 숫자를 근거로 삼으면 안 된다.</li>
+<li>요약: Watcher가 15초마다 /healthz를 호출하는데 2초 안에 응답이 없는 일이 2번 연속 일어났다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>app 컨테이너가 정지했거나 재시작 중이다.</li>
+<li>db가 준비되지 않아 app이 시작되지 못한다.</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>docker compose ps로 app과 db가 실행 중인지 확인한다.</li>
+<li>docker compose logs app의 마지막 줄을 확인하여 정지 직전 요청이 느렸는지 확인한다.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h3>s11_probe_timeout / chunk_v1</h3>
+<ul>
+<li>제목: 프로브 timeout, 로그 집계 없음 (R4, 보류)</li>
+<li>정답 설명: 앱이 응답하지 않는다(정지 또는 느린 요청으로 워커 포화). 로그 집계가 없으므로 에러율·지연 숫자를 근거로 삼으면 안 된다.</li>
+<li>요약: Watcher가 15초마다 /healthz를 호출하는데 2초 안에 응답이 없는 일이 2번 연속 일어났다.</li>
+<li>원인 후보:</li>
+</ul>
+<ol>
+<li>app 컨테이너가 정지했거나 재시작 중이다.</li>
+<li>db가 준비되지 않아 app이 시작되지 못한다.</li>
+</ol>
+<ul>
+<li>확인할 항목:</li>
+</ul>
+<ol>
+<li>docker compose ps로 app과 db가 실행 중인지 확인한다.</li>
+<li>docker compose logs app의 마지막 줄을 확인하여 정지 직전 요청이 느렸는지 확인한다.</li>
+</ol>
+<ul>
+<li>정확성 0~2: ____ / 유용성 0~2: ____</li>
+</ul>
+<h2>⑯ 시나리오 x 선택된 조각 id (chunk 모드. &#x27;-&#x27;는 아무 조각도 주지 않음)</h2>
+<table>
+<thead><tr><th>시나리오</th><th>chunk_v1</th></tr></thead>
+<tbody>
+<tr><td>s1_error_spike</td><td>error_path</td></tr>
+<tr><td>s2_db_down</td><td>db_connection</td></tr>
+<tr><td>s3_latency</td><td>-</td></tr>
+<tr><td>s4_app_down</td><td>-</td></tr>
+<tr><td>s5_weak_signal</td><td>-</td></tr>
+<tr><td>s6_new_path_error</td><td>generic</td></tr>
+<tr><td>s7_db_slow_combo</td><td>db_connection</td></tr>
+<tr><td>s8_db_partial_fail</td><td>db_connection</td></tr>
+<tr><td>s9_saturation</td><td>-</td></tr>
+<tr><td>s10_5xx_no_detail</td><td>generic</td></tr>
+<tr><td>s11_probe_timeout</td><td>-</td></tr>
+<tr><td>s12_new_exception</td><td>generic</td></tr>
+<tr><td>s13_latency_unlocated</td><td>-</td></tr>
+<tr><td>s14_probe_refused</td><td>-</td></tr>
+<tr><td>s15_timeout_error</td><td>generic</td></tr>
+<tr><td>s16_real_error_shape</td><td>error_path</td></tr>
+<tr><td>s17_db_new_path</td><td>db_connection</td></tr>
+<tr><td>s18_new_exception_report</td><td>generic</td></tr>
+<tr><td>s19_real_shape_other_path</td><td>error_path</td></tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>
